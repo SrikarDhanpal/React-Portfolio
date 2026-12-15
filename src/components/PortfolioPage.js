@@ -1,26 +1,31 @@
 import React from 'react';
 import Navbar from './Navbar';
 import Hero from './Hero';
-import Experience from './Experience';
-import Skills from './Skills';
-import Projects from './Projects';
 import About from './About';
-import Contact from './Contact';
+import Projects from './Projects';
+import Skills from './Skills';
+import Experience from './Experience';
 import Resume from './Resume';
+import Education from './Education';
+import Contact from './Contact';
+import Footer from './Footer';
 
 function PortfolioPage() {
   return (
     <div className="portfolio-app-root">
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
+        <About />
         <Projects />
         <Skills />
         <Experience />
         <Resume />
-        <About />
+        <Education />
         <Contact />
       </main>
+      <Footer />
     </div>
   );
 }

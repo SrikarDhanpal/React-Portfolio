@@ -1,175 +1,167 @@
 import React, { useState } from 'react';
+import { isPlaceholder, moreProjects, projects } from '../data/portfolio';
+import SectionHeader from './SectionHeader';
 
-function Projects() {
-  const [expandedProjects, setExpandedProjects] = useState({});
-  const projectList = [
-    {
-      title: "AI Lead Qualification & Routing Engine",
-      category: "AI WORKFLOW AUTOMATION",
-      tech: ["n8n", "Gemini", "Google Sheets", "REST APIs", "Webhooks"],
-      workflow: ["Webhook intake", "Validate & dedupe", "LLM enrichment", "Score & route"],
-      bullets: [
-        "Built an end-to-end n8n lead pipeline with input validation, clear HTTP error responses, and idempotent deduplication so repeat submissions update the existing record.",
-        "Enriched company profiles through website fetches and Gemini structured extraction for industry, offering, and company size, with retries and graceful error handling.",
-        "Combined separate LLM fit and intent scores with rules-based objective signals to assign hot, warm, or cold tiers; stored score reasoning for auditability."
-      ]
-    },
-    {
-      title: "Real-Time AI Support Triage & Escalation",
-      category: "AI WORKFLOW AUTOMATION",
-      tech: ["n8n", "Claude API", "Webhooks", "PostgreSQL", "Slack", "Docker"],
-      workflow: ["Request trigger", "Classify with LLM", "Priority routing", "Slack + digest"],
-      bullets: [
-        "Built event-driven n8n workflows that process support requests from forms and email without manual hand-offs.",
-        "Used structured LLM output to classify intent, urgency, and sentiment, then route tickets through priority-based branches.",
-        "Sent urgent tickets to Slack, logged requests in PostgreSQL, and added scheduled summaries, retries, failure alerts, and Docker self-hosting."
-      ],
-    },
-    {
-      title: "DeepSeek Engineering Agent",
-      category: "AGENTIC AI",
-      tech: ["Python", "FastAPI", "DeepSeek API", "Tool Calling", "SQLite"],
-      bullets: [
-        "Built a local-first coding agent that investigates codebases through bounded tool-calling loops and read-only repository tools.",
-        "Added SQLite task memory, validated FastAPI endpoints, and evidence-linked response scoring."
-      ],
-    },
-    {
-      title: "Skytrax Aviation Reviews Data Pipeline",
-      category: "DATA ENGINEERING",
-      tech: ["Databricks", "Apache Spark", "Delta Lake", "SQL"],
-      bullets: [
-        "Built a medallion architecture pipeline across seven notebooks for ingestion, profiling, validation, and aggregation of about 62K airline reviews.",
-        "Applied SQL analysis and Delta optimization with time travel, and documented lineage with a Mermaid diagram."
-      ],
-    },
-    {
-      title: "PV Case Co-Pilot - Pharmacovigilance AI",
-      category: "AI APPLICATION DESIGN",
-      tech: ["Python", "FastAPI", "Claude API", "React", "PostgreSQL"],
-      bullets: [
-        "Designed an AI co-pilot concept to extract structured data from unstructured Individual Case Safety Reports.",
-        "Planned MedDRA code suggestions, regulatory narrative generation, and a 15-day deadline tracker for the innovation challenge."
-      ],
-    },
-    {
-      title: "Script to Screen - Article to Video Generator",
-      category: "LLM APPLICATION",
-      tech: ["Python", "LangChain", "OpenAI API", "Streamlit"],
-      image: "./assets/project2.png",
-      github: "https://github.com/SrikarDhanpal/Script-to-Screen",
-      bullets: ["Built an AI application that turns articles into summarized, narrated videos using prompt-engineered scripts."]
-    },
-    {
-      title: "MediCore - Hospital Management System",
-      category: "FULL STACK ENGINEERING",
-      tech: ["ASP.NET Core", "Angular", "SQL Server", "EF Core", "JWT Auth"],
-      image: "./assets/MediCoreImage.png",
-      github: "https://github.com/SrikarDhanpal/Medicore",
-      bullets: [
-        "Built a full-stack healthcare management application.",
-        "Designed secure REST APIs with JWT authentication.",
-        "Implemented CRUD operations using Entity Framework Core."
-      ]
-    },
-    {
-      title: "Leave Management System",
-      category: "FULL STACK ENGINEERING",
-      tech: ["ASP.NET Core", "Angular", "SQL Server", "REST APIs"],
-      image: "./assets/project1.png",
-      github: "https://github.com/SrikarDhanpal/Leave-Management-System",
-      bullets: [
-        "Developed an employee leave approval system.",
-        "Integrated Angular frontend with ASP.NET Core Web APIs."
-      ]
-    },
-    {
-      title: "Wanderlust - Hotel Booking Platform",
-      category: "FULL STACK ENGINEERING",
-      tech: ["MongoDB", "Express.js", "React.js", "Node.js"],
-      image: "./assets/project3.png",
-      github: "https://github.com/SrikarDhanpal/Wanderlust",
-      bullets: [
-        "Built a hotel listing and booking platform.",
-        "Created RESTful APIs using Node.js and Express.js.",
-        "Integrated MongoDB for data storage and retrieval.",
-        "Implemented responsive UI using React.js."
-      ]
-    }
-  ];
+function RepoLink({ href, className = 'github-code-link', label = 'Source code' }) {
+  if (isPlaceholder(href)) {
+    return <span className="repo-pending" title="Repository link not added yet">Repo link coming soon</span>;
+  }
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      <i className="fa-brands fa-github" aria-hidden="true"></i> {label}
+      <span className="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+function TechList({ items, label = 'Tech stack' }) {
+  return (
+    <ul className="project-tech-stack" aria-label={label}>
+      {items.map((t) => <li key={t} className="project-tag">{t}</li>)}
+    </ul>
+  );
+}
+
+function FeaturedProject({ project }) {
+  return (
+    <article className="featured-project glass-card" aria-labelledby={`${project.id}-title`}>
+      <div className="featured-head">
+        <p className="featured-badge"><i className="fa-solid fa-star" aria-hidden="true"></i> Featured project</p>
+        <p className="project-category">{project.category}</p>
+        <h3 className="featured-title" id={`${project.id}-title`}>{project.title}</h3>
+        <p className="featured-summary">{project.summary}</p>
+      </div>
+
+      <div className="featured-body">
+        <div className="featured-block">
+          <h4>The problem</h4>
+          <p>{project.problem}</p>
+        </div>
+
+        <div className="featured-block featured-arch">
+          <h4>Architecture &amp; flow</h4>
+          <ol className="pipeline" aria-label="Ingestion DAG steps">
+            {project.flow.map((step, i) => (
+              <li key={step.label} className="pipeline-step">
+                <span className="pipeline-icon"><i className={step.icon} aria-hidden="true"></i></span>
+                <span className="pipeline-text">
+                  <strong><span className="pipeline-index">{i + 1}</span> {step.label}</strong>
+                  <span>{step.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          {project.evalFlow && (
+            <div className="pipeline-eval">
+              <span className="pipeline-icon"><i className={project.evalFlow.icon} aria-hidden="true"></i></span>
+              <span className="pipeline-text">
+                <strong>{project.evalFlow.label}</strong>
+                <span>{project.evalFlow.detail}</span>
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="featured-block">
+          <h4>What I built</h4>
+          <ul className="project-bullets">
+            {project.bullets.map((b) => <li key={b}>{b}</li>)}
+          </ul>
+        </div>
+
+        <div className="featured-footer">
+          <TechList items={project.tech} />
+          <RepoLink href={project.github} className="btn btn-secondary btn-sm" label="View on GitHub" />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProjectCard({ project }) {
+  const [open, setOpen] = useState(false);
+  const detailsId = `${project.id}-details`;
 
   return (
-    <section id="projects" className="section-padding">
-      <div className="section-header">
-        <p className="section-subtitle">Automation / Agents / Data</p>
-        <h2 className="section-title">AI & Workflow Projects</h2>
-        <div className="section-divider"></div>
+    <article className={`project-card glass-card ${open ? 'project-expanded' : ''}`} aria-labelledby={`${project.id}-title`}>
+      {project.image ? (
+        <div className="project-img-container">
+          <img src={project.image} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" width="1254" height="1254" />
+        </div>
+      ) : project.flowSimple ? (
+        <ol className="mini-flow" aria-label={`Workflow: ${project.flowSimple.join(', then ')}`}>
+          {project.flowSimple.map((step) => <li key={step}>{step}</li>)}
+        </ol>
+      ) : null}
+
+      <div className="project-content">
+        <p className="project-category">{project.category}</p>
+        <h3 className="project-title" id={`${project.id}-title`}>{project.title}</h3>
+        <p className="project-summary">{project.summary}</p>
+        <TechList items={project.tech} />
+
+        <div className="project-details" id={detailsId} hidden={!open}>
+          <ul className="project-bullets">
+            {project.bullets.map((b) => <li key={b}>{b}</li>)}
+          </ul>
+        </div>
+
+        <div className="project-footer">
+          <button
+            className="project-details-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls={detailsId}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? 'Hide details' : 'Details'}
+            <i className={`fa-solid ${open ? 'fa-chevron-up' : 'fa-chevron-down'}`} aria-hidden="true"></i>
+          </button>
+          <RepoLink href={project.github} />
+        </div>
       </div>
+    </article>
+  );
+}
+
+function Projects() {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+
+  return (
+    <section id="projects" className="section-padding" aria-labelledby="projects-title">
+      <SectionHeader
+        id="projects-title"
+        eyebrow="Data · Agents · Automation"
+        title="Selected Projects"
+        intro="Pipelines, agentic AI and full-stack work — starting with the data pipeline that keeps a RAG knowledge base fresh."
+      />
+
+      {featured.map((p) => <FeaturedProject key={p.id} project={p} />)}
 
       <div className="projects-grid">
-        {projectList.map((project, idx) => (
-          <article key={project.title} className={`project-card glass-card ${expandedProjects[idx] ? 'project-expanded' : ''}`}>
-            <div className="project-img-container">
-              {project.workflow ? <div className="workflow-visual" aria-label={`Workflow: ${project.workflow.join(' to ')}`}>
-                <span className="workflow-orbit"><i className="fa-solid fa-wand-magic-sparkles"></i></span>
-                <div className="workflow-nodes">{project.workflow.map((step, stepIndex) => <React.Fragment key={step}>
-                  <div className="workflow-node"><i className={`fa-solid ${["fa-bolt", "fa-filter", "fa-brain", "fa-route"][stepIndex % 4]}`}></i><span>{step}</span></div>
-                  {stepIndex < project.workflow.length - 1 && <i className="fa-solid fa-arrow-right workflow-arrow" aria-hidden="true"></i>}
-                </React.Fragment>)}</div>
-                <span className="workflow-caption"><i className="fa-solid fa-circle-nodes"></i> Event-driven / observable / resilient</span>
-              </div> : project.image ? <img
-                src={project.image}
-                alt={project.title}
-                onError={(e) => { e.target.onerror = null; e.target.src = './assets/project1.png'; }}
-              /> : <div className="workflow-placeholder"><i className="fa-solid fa-diagram-project"></i><span>{project.category}</span></div>}
-              {project.github && <div className="project-overlay">
-                {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link-btn" title="View source code">
-                  <i className="fa-brands fa-github"></i> Source Code
-                </a>}
-              </div>}
-            </div>
-
-            <div className="project-content">
-              <h3 className="project-title">{project.title}</h3>
-              <span className="project-category">{project.category}</span>
-
-              <div className="project-tech-stack">
-                {project.tech.map((t, tIdx) => (
-                  <span key={tIdx} className="project-tag">{t}</span>
-                ))}
-              </div>
-
-              <button
-                className="project-details-toggle"
-                type="button"
-                aria-expanded={Boolean(expandedProjects[idx])}
-                aria-controls={`project-details-${idx}`}
-                onClick={() => setExpandedProjects((current) => ({ ...current, [idx]: !current[idx] }))}
-              >
-                <span>{expandedProjects[idx] ? 'Hide project details' : 'View full project'}</span>
-                <i className={`fa-solid ${expandedProjects[idx] ? 'fa-chevron-up' : 'fa-chevron-down'}`} aria-hidden="true"></i>
-              </button>
-
-              <div className="project-details" id={`project-details-${idx}`}>
-                <ul className="project-bullets">
-                  {project.bullets.map((b, bIdx) => (
-                    <li key={bIdx}>
-                      <i className="fa-solid fa-angle-right bullet-icon"></i>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {project.github && <div className="project-footer">
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="github-code-link">
-                    <i className="fa-brands fa-github"></i> Repository <i className="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
-                  </a>
-                </div>}
-              </div>
-            </div>
-          </article>
-        ))}
+        {rest.map((p) => <ProjectCard key={p.id} project={p} />)}
       </div>
+
+      <details className="more-projects glass-card">
+        <summary>
+          <span>More projects</span>
+          <span className="more-count">{moreProjects.length}</span>
+          <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </summary>
+        <ul className="more-list">
+          {moreProjects.map((p) => (
+            <li key={p.title} className="more-item">
+              <div>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <p className="more-tech">{p.tech.join(' · ')}</p>
+              </div>
+              <RepoLink href={p.github} label="Code" />
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
