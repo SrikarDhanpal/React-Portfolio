@@ -86,7 +86,7 @@ function ProjectCard({ project }) {
     <article className={`project-card glass-card ${open ? 'project-expanded' : ''}`} aria-labelledby={`${project.id}-title`}>
       {project.image ? (
         <div className="project-img-container">
-          <img src={project.image} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" width="1254" height="1254" />
+          <img src={project.image} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" width="900" height="900" />
         </div>
       ) : project.flowSimple ? (
         <ol className="mini-flow" aria-label={`Workflow: ${project.flowSimple.join(', then ')}`}>

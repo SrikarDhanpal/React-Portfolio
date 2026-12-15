@@ -212,7 +212,7 @@ export const projects = [
     title: 'MediCore — Hospital Management System',
     category: 'Full-Stack · .NET & Angular',
     summary: 'A full-stack healthcare management application with JWT-secured REST APIs.',
-    image: './assets/MediCoreImage.png',
+    image: './assets/medicore.webp',
     bullets: [
       'Built a full-stack healthcare management application with ASP.NET Core and Angular.',
       'Designed secure REST APIs with JWT authentication.',

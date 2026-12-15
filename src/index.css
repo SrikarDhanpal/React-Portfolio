@@ -263,6 +263,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 1.6rem); }
 .highlight-name { background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-role { margin-top: 1.2rem; font-size: clamp(1.8rem, 2.2vw, 2.2rem); font-weight: 600; color: var(--text-main); }
 .typing-container { margin-top: 0.6rem; font-size: clamp(1.6rem, 2vw, 1.9rem); color: var(--text-muted); min-height: 3.2rem; }
+@media (max-width: 560px) { .typing-container { min-height: 5.6rem; } }
 .typing-text { color: var(--text-highlight); font-weight: 500; }
 .cursor { color: var(--primary-accent); margin-left: 2px; animation: blink 1s step-end infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -452,10 +453,18 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 1.6rem); }
   border: 1px solid var(--border-subtle);
 }
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr));
-  gap: 2.4rem;
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; }
+/* A lone card on the last row spans the full width with a side-by-side layout. */
+.projects-grid > .project-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; flex-direction: row; }
+.projects-grid > .project-card:last-child:nth-child(3n + 1) .project-img-container { flex: 0 0 42%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--border-subtle); }
+@media (max-width: 1080px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid > .project-card:last-child:nth-child(3n + 1) { grid-column: auto; flex-direction: column; }
+  .projects-grid > .project-card:last-child:nth-child(3n + 1) .project-img-container { flex: none; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  .projects-grid > .project-card:last-child:nth-child(2n + 1) { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .projects-grid { grid-template-columns: 1fr; }
 }
 .project-card { display: flex; flex-direction: column; overflow: hidden; }
 .project-card:hover { border-color: var(--border-color); transform: translateY(-4px); }
@@ -672,10 +681,10 @@ textarea.form-input { resize: vertical; min-height: 13rem; }
    Footer
    ========================================================================== */
 .portfolio-footer {
-  width: 100%;
-  max-width: calc(var(--container) + 8vw);
+  width: calc(100% - 8vw);
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 3.2rem 4vw 4rem;
+  padding: 3.2rem 0 4rem;
   border-top: 1px solid var(--border-subtle);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem;
   font-size: 1.4rem;
