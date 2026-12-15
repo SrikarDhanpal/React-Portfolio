@@ -116,9 +116,9 @@ export const projects = [
       'Designed an ingestion DAG that pulls the arXiv cs.CL corpus on a schedule, stores raw documents, chunks them, embeds the chunks and upserts them into a Qdrant vector database.',
       'Parallelised embedding with Airflow dynamic task mapping (fastembed, bge-small) and used an Airflow pool to cap concurrent embedding tasks.',
       'Built a separate evaluation DAG to check retrieval quality so regressions in the knowledge base are visible.',
-      'Deployed Airflow and its services locally with Docker Compose.',
+      'Deployed Airflow and its services with Docker Compose.',
     ],
-    tech: ['Apache Airflow', 'Python', 'Dynamic Task Mapping', 'Pools', 'fastembed', 'bge-small', 'Qdrant', 'Docker Compose', 'arXiv API'],
+    tech: ['Apache Airflow', 'Python', 'Dynamic Task Mapping', 'Pools', 'fastembed', 'bge-small', 'Qdrant', 'Docker Compose', 'arXiv cs.CL'],
     github: 'TODO_LINK',
   },
   {
@@ -160,7 +160,7 @@ export const projects = [
       'Created an injected-fault evaluation harness: known faults are injected so the agent’s diagnosis can be checked against ground truth.',
       // TODO: add tech stack and any results you are comfortable sharing
     ],
-    tech: ['Python', 'LLM Agents', 'Evaluation Harness'], // TODO: confirm/extend tech stack
+    tech: ['AI Agents', 'Fault Injection', 'Evaluation Harness'], // TODO: add the actual tech stack (language, LLM, frameworks)
     github: 'TODO_LINK',
   },
   {

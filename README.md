@@ -1,4 +1,31 @@
-# Getting Started with Create React App
+# Srikar Dhanpal — Portfolio
+
+Personal portfolio built with React 19 (Create React App).
+
+## Editing content
+
+All site content lives in **`src/data/portfolio.js`** — profile, About, projects, skills,
+experience, education and contact details. Components in `src/components/` only render that data.
+Search the file for `TODO` to find placeholders that still need real values. Any link set to
+`TODO_LINK` is shown as "Repo link coming soon" instead of a broken link.
+
+## Resume
+
+- Editable source: `resume/resume.html`
+- Generated PDF: `resume/Srikar_Dhanpal_Resume.pdf` (also copied to `public/assets/` for the site's download button)
+- Regenerate after editing: `node resume/build-pdf.js` (needs Playwright + Chromium), or open the HTML
+  in Chrome and *Print → Save as PDF* (A4), then copy the PDF to both locations.
+- `resume/old-resume.pdf` is the previous resume, kept unchanged for reference.
+
+## Scripts
+
+- `npm start` — dev server on http://localhost:3000
+- `npm test` — smoke tests
+- `npm run build` — production build into `build/`
+
+---
+
+## Create React App reference
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
