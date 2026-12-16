@@ -1,81 +1,38 @@
 import React from 'react';
+import { experience } from '../data/portfolio';
+import SectionHeader from './SectionHeader';
 
 function Experience() {
-  const experiences = [
-    {
-      company: "Cognizant Technology Solutions",
-      role: "Intern - .NET Full Stack (Angular)",
-      duration: "Jan 2026 - Jun 2026",
-      location: "Enterprise development environment",
-      techStack: [
-        "C#",
-        "ASP.NET Core",
-        "Angular",
-        "SQL Server",
-        "Entity Framework Core",
-        "REST APIs",
-        "Git",
-        "Azure DevOps",
-        "Agile",
-        "CI/CD"
-      ],
-      highlights: [
-        "Built and enhanced enterprise web application features using C#, ASP.NET Core, Angular, SQL Server, and Entity Framework Core.",
-        "Designed REST APIs and collaborated with mentors in an Agile team using Git and Azure DevOps.",
-        "Applied backend, API, and delivery practices that support reliable automation and AI product integrations."
-      ]
-    }
-  ];
-
   return (
-    <section id="experience" className="section-padding">
-      <div className="section-header">
-        <p className="section-subtitle">Professional Background</p>
-        <h2 className="section-title">Experience</h2>
-        <div className="section-divider"></div>
-      </div>
-
-      <div className="experience-container">
-        {experiences.map((exp, idx) => (
-          <article key={idx} className="experience-card glass-card">
-            <div className="exp-card-header">
-              <div className="exp-company-info">
-                <div className="company-icon">
-                  <i className="fa-solid fa-building-user"></i>
-                </div>
+    <section id="experience" className="section-padding" aria-labelledby="experience-title">
+      <SectionHeader id="experience-title" eyebrow="Professional background" title="Experience" />
+      <ol className="timeline">
+        {experience.map((exp) => (
+          <li key={exp.company} className="timeline-item">
+            <span className="timeline-dot" aria-hidden="true"></span>
+            <article className="experience-card glass-card">
+              <header className="exp-card-header">
                 <div>
                   <h3 className="company-name">{exp.company}</h3>
-                  <h4 className="role-title">{exp.role}</h4>
+                  <p className="role-title">{exp.role}</p>
                 </div>
-              </div>
-              <div className="exp-meta">
-                <span className="duration-badge"><i className="fa-regular fa-calendar-days"></i> {exp.duration}</span>
-                <span className="location-text"><i className="fa-solid fa-location-dot"></i> {exp.location}</span>
-              </div>
-            </div>
-
-            <div className="exp-body">
+                <div className="exp-meta">
+                  <span className="duration-badge"><i className="fa-regular fa-calendar-days" aria-hidden="true"></i> {exp.duration}</span>
+                  <span className="location-text"><i className="fa-solid fa-location-dot" aria-hidden="true"></i> {exp.location}</span>
+                </div>
+              </header>
               <ul className="exp-highlights-list">
-                {exp.highlights.map((point, i) => (
-                  <li key={i}>
-                    <i className="fa-solid fa-circle-check point-icon"></i>
-                    <span>{point}</span>
-                  </li>
-                ))}
+                {exp.highlights.map((point) => <li key={point}>{point}</li>)}
               </ul>
-
-              <div className="exp-tech-tags">
-                <span className="tech-label">Key Technologies</span>
-                <div className="tags-wrapper">
-                  {exp.techStack.map((tech, tIdx) => (
-                    <span key={tIdx} className="tech-pill">{tech}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </article>
+              {exp.tech.length > 0 && (
+                <ul className="tags-wrapper" aria-label="Technologies">
+                  {exp.tech.map((t) => <li key={t} className="tech-pill">{t}</li>)}
+                </ul>
+              )}
+            </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

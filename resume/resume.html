@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+  Editable source for resume/Srikar_Dhanpal_Resume.pdf
+  - Edit the text below, then regenerate the PDF:  node resume/build-pdf.js
+  - Anything marked with class="todo" (yellow highlight) still needs your input.
+    Search for "TODO" before sending this resume anywhere.
+  - Layout: single column, real text, standard section headings, no tables/columns
+    for content, so it parses cleanly in applicant tracking systems (ATS).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Srikar Dhanpal — Resume</title>
+<style>
+  @page { size: A4; margin: 10mm 12mm 9mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Carlito, Calibri, Lato, "Liberation Sans", Arial, sans-serif; font-size: 9.8pt; line-height: 1.24; color: #111; }
+  h1 { font-size: 21pt; letter-spacing: 0.5pt; line-height: 1.1; }
+  .contact { margin-top: 2pt; font-size: 9.4pt; }
+  .contact a { color: #111; text-decoration: none; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.6pt; border-bottom: 1pt solid #111; margin: 6pt 0 2.5pt; padding-bottom: 1pt; }
+  p { margin: 0; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
+  .row .right { white-space: nowrap; font-size: 9.5pt; }
+  .entry { margin-top: 3.5pt; }
+  .entry:first-of-type { margin-top: 0; }
+  .sub { font-style: italic; font-size: 9.5pt; }
+  ul { margin: 1pt 0 0 13pt; }
+  li { margin: 0.6pt 0; padding-left: 1pt; }
+  .skills p { margin: 0.8pt 0; }
+  .todo { background: #fff3a3; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SRIKAR DHANPAL</h1>
+  <p class="contact">Hyderabad, India | 91-9110363793 | <a href="mailto:srikardhanpal0108@gmail.com">srikardhanpal0108@gmail.com</a></p>
+  <p class="contact"><a href="https://linkedin.com/in/srikar-dhanpal">linkedin.com/in/srikar-dhanpal</a> | <a href="https://github.com/SrikarDhanpal">github.com/SrikarDhanpal</a> | <a href="https://srikardhanpal.dev">srikardhanpal.dev</a></p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Software engineer focused on data engineering and applied AI (B.Tech IT, CGPA 8.6). Builds <b>Apache Airflow</b> data pipelines — DAG design, scheduling, dynamic task mapping, pools and Docker Compose deployment — that keep RAG knowledge bases current, and agentic LLM applications with LangGraph and FastAPI. Brings enterprise software experience from HashedIn by Deloitte and Cognizant across C#, ASP.NET Core, Angular and SQL Server. Open to data engineering, AI/ML and software engineering roles.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="row"><p><b>HashedIn by Deloitte</b> — <span class="todo">TODO: Role title</span></p><p class="right"><span class="todo">TODO: Start – End</span></p></div>
+    <p class="sub"><span class="todo">TODO: Location</span></p>
+    <ul>
+      <li><span class="todo">TODO: Add 2–3 bullets (strong action verb + what you built + technologies). Do not add metrics you cannot back up.</span></li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><p><b>Cognizant Technology Solutions</b> — Intern, .NET Full Stack (Angular)</p><p class="right">Jan 2026 – Jun 2026</p></div>
+    <p class="sub">Hyderabad, India</p>
+    <ul>
+      <li>Built and enhanced web application features using C#, ASP.NET Core, Angular, SQL Server and Entity Framework Core.</li>
+      <li>Designed REST APIs and collaborated with mentors using Git and Azure DevOps in an Agile, enterprise environment.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="row"><p><b>RAG Knowledge Base Ingestion Pipeline</b> — Apache Airflow, Python, fastembed, Qdrant, Docker Compose</p><p class="right"><span class="todo">GitHub: TODO_LINK</span></p></div>
+    <ul>
+      <li>Orchestrated an Airflow DAG that pulls the arXiv cs.CL corpus on a schedule, stores raw documents, chunks and embeds them, and upserts vectors into a Qdrant database to keep a RAG system’s knowledge base up to date.</li>
+      <li>Parallelised embedding (fastembed, bge-small) with dynamic task mapping and capped concurrent embedding work with an Airflow pool.</li>
+      <li>Built a separate evaluation DAG to check retrieval quality; deployed Airflow and its services with Docker Compose.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><p><b>Engineering Knowledge Assistant</b> — Python, LangGraph, FastAPI</p><p class="right"><span class="todo">GitHub: TODO_LINK</span></p></div>
+    <ul>
+      <li>Built an agentic, self-corrective RAG assistant as a LangGraph workflow that checks and corrects its own retrieval before answering, served through FastAPI. <span class="todo">TODO: add one specific (how self-correction works or how it was evaluated).</span></li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><p><b>AI Workflow Automation Platform</b> — FastAPI, React, TypeScript, Celery, Redis, LangGraph</p><p class="right"><span class="todo">GitHub: TODO_LINK</span></p></div>
+    <ul>
+      <li>Developed a drag-and-drop workflow builder with a React/TypeScript front end and a FastAPI back end.</li>
+      <li>Executed workflows asynchronously with Celery workers and Redis, orchestrating AI steps with LangGraph.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><p><b>Incident Root-Cause Analysis Agent</b> — <span class="todo">TODO: tech stack</span></p><p class="right"><span class="todo">GitHub: TODO_LINK</span></p></div>
+    <ul>
+      <li>Engineered an AI agent that investigates incidents to identify their root cause.</li>
+      <li>Designed an injected-fault evaluation harness that injects known faults so diagnoses can be checked against ground truth.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><p><b>Real-Time AI Support Triage &amp; Escalation</b> — n8n, Claude API, PostgreSQL, Slack, Docker</p></div>
+    <ul>
+      <li>Built webhook-triggered n8n workflows that classify intent, urgency and sentiment with structured Claude API output and route tickets through priority-based branches.</li>
+      <li>Automated Slack escalation, PostgreSQL logging and a daily digest; added retries, an Error Trigger workflow with alerts, and Docker self-hosting.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="skills">
+  <h2>Technical Skills</h2>
+  <p><b>Data Engineering:</b> Apache Airflow (DAG design, scheduling, dynamic task mapping, pools), Docker Compose, ETL pipelines, Databricks, Apache Spark, Delta Lake, pandas, data profiling &amp; validation</p>
+  <p><b>AI &amp; LLMs:</b> RAG, embeddings (fastembed, bge-small), Qdrant, LangGraph, LangChain, agentic workflows, Claude / OpenAI / DeepSeek / Gemini APIs, tool calling, structured outputs, n8n</p>
+  <p><b>Languages:</b> Python, C#, Java, JavaScript (ES6+), TypeScript, SQL</p>
+  <p><b>Frameworks:</b> FastAPI, ASP.NET Core, ASP.NET MVC / Web API, Entity Framework Core, Node.js, Express.js, Celery, React, Angular</p>
+  <p><b>Databases &amp; Tools:</b> PostgreSQL (Supabase), SQL Server, MySQL, MongoDB, SQLite, Redis, Docker, Git, Azure DevOps, Postman</p>
+  <p><b>Concepts:</b> Data Structures &amp; Algorithms, OOP, DBMS, Operating Systems, Computer Networks, REST APIs</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="row"><p><b>Sreenidhi Institute of Science &amp; Technology</b>, Hyderabad — B.Tech, Information Technology | CGPA: 8.6/10</p><p class="right">2022 – 2026</p></div>
+</section>
+
+<section>
+  <h2>Certifications &amp; Achievements</h2>
+  <p>.NET Full Stack Development | SQL Certification | Data Structures &amp; Algorithms | Web Development Certification | Solved 250+ LeetCode problems</p>
+</section>
+
+</body>
+</html>

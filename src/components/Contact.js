@@ -1,227 +1,162 @@
 import React, { useState } from 'react';
+import { contact, profile, socials } from '../data/portfolio';
+import SectionHeader from './SectionHeader';
+
+const gmailUrl = (subject, body) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const mailtoUrl = (subject, body) =>
+  `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+const EMPTY_FORM = { name: '', email: '', message: '' };
 
 function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formDataState, setFormDataState] = useState({ name: '', email: '', message: '' });
-  const [lastGmailUrl, setLastGmailUrl] = useState('');
-  const [lastMailtoUrl, setLastMailtoUrl] = useState('');
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [lastLinks, setLastLinks] = useState({ gmail: '', mailto: '' });
 
-  const handleChange = (e) => {
-    setFormDataState({ ...formDataState, [e.target.name]: e.target.value });
-  };
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    const recipient = "srikardhanpal0108@gmail.com";
-    const subjectText = `Portfolio Message from ${formDataState.name}`;
-    const bodyText = `Hi Srikar,\n\n${formDataState.message}\n\n-------------------------------\nSender Information:\nName: ${formDataState.name}\nEmail: ${formDataState.email}`;
+    const subject = `Portfolio message from ${form.name}`;
+    const body = `Hi ${profile.firstName},\n\n${form.message}\n\n-------------------------------\nSender information:\nName: ${form.name}\nEmail: ${form.email}`;
+    const links = { gmail: gmailUrl(subject, body), mailto: mailtoUrl(subject, body) };
+    setLastLinks(links);
 
-    // Construct Gmail Web Compose URL (opens login if not logged in, pre-fills To, Subject, Body)
-    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
-    
-    // Construct System Mailto URL
-    const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+    // Open a pre-filled Gmail draft in a new tab.
+    window.open(links.gmail, '_blank', 'noopener,noreferrer');
 
-    setLastGmailUrl(gmailComposeUrl);
-    setLastMailtoUrl(mailtoUrl);
-
-    // Open Gmail Compose tab directly
-    window.open(gmailComposeUrl, '_blank');
-
-    // Also submit via background form endpoint as dual backup
+    // Also send the message to the form backend as a backup.
     try {
-      const form = e.target;
-      const data = new FormData(form);
-      await fetch("https://getform.io/f/akkymkka", {
-        method: "POST",
-        body: data,
-        headers: { 'Accept': 'application/json' }
+      await fetch(contact.getformEndpoint, {
+        method: 'POST',
+        body: new FormData(e.target),
+        headers: { Accept: 'application/json' },
       });
-    } catch (err) {
-      console.log("Background dispatch note:", err);
+    } catch {
+      // Backup delivery is best-effort; the Gmail draft is the primary path.
     } finally {
       setIsSubmitting(false);
       setFormSubmitted(true);
     }
   };
 
-  const directGmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=srikardhanpal0108@gmail.com&su=${encodeURIComponent("Inquiry from Portfolio")}&body=${encodeURIComponent("Hi Srikar,\n\n")}`;
-  const directMailtoLink = `mailto:srikardhanpal0108@gmail.com?subject=${encodeURIComponent("Inquiry from Portfolio")}&body=Hi Srikar,`;
+  const directSubject = 'Inquiry from portfolio';
+  const directBody = `Hi ${profile.firstName},\n\n`;
 
   return (
-    <section id="contact" className="section-padding">
-      <div className="section-header">
-        <p className="section-subtitle">Let's Connect</p>
-        <h2 className="section-title">Get In Touch</h2>
-        <div className="section-divider"></div>
-      </div>
+    <section id="contact" className="section-padding" aria-labelledby="contact-title">
+      <SectionHeader id="contact-title" eyebrow="Let's connect" title="Get In Touch" />
 
       <div className="contact-wrapper">
         <article className="contact-info-panel glass-card">
-          <h3>Reach Out Directly</h3>
-          <p className="contact-lead-text">
-            I am actively seeking full-time software developer opportunities. Click below to compose an email directly in Gmail or your mail client.
-          </p>
+          <h3>Reach out directly</h3>
+          <p className="contact-lead-text">{contact.lead}</p>
 
-          <div className="contact-items-list">
-            <a href={directGmailLink} target="_blank" rel="noopener noreferrer" className="contact-item" title="Click to open Gmail Web Compose">
-              <div className="contact-icon-wrapper">
-                <i className="fa-solid fa-envelope"></i>
-              </div>
-              <div>
-                <span className="contact-label">Open in Gmail Web</span>
-                <span className="contact-value">srikardhanpal0108@gmail.com</span>
-              </div>
-            </a>
-
-            <a href={directMailtoLink} className="contact-item" title="Click to open default Mail App">
-              <div className="contact-icon-wrapper">
-                <i className="fa-solid fa-paper-plane"></i>
-              </div>
-              <div>
-                <span className="contact-label">Default Mail Client</span>
-                <span className="contact-value">srikardhanpal0108@gmail.com</span>
-              </div>
-            </a>
-
-            <a href="tel:+919103633793" className="contact-item" title="Click to call">
-              <div className="contact-icon-wrapper">
-                <i className="fa-solid fa-phone"></i>
-              </div>
-              <div>
-                <span className="contact-label">Phone</span>
-                <span className="contact-value">+91 9103633793</span>
-              </div>
-            </a>
-
-            <a href="https://srikardhanpal.dev" target="_blank" rel="noopener noreferrer" className="contact-item">
-              <div className="contact-icon-wrapper">
-                <i className="fa-solid fa-globe"></i>
-              </div>
-              <div>
-                <span className="contact-label">Website</span>
-                <span className="contact-value">srikardhanpal.dev</span>
-              </div>
-            </a>
-          </div>
+          <ul className="contact-items-list">
+            <li>
+              <a href={gmailUrl(directSubject, directBody)} target="_blank" rel="noopener noreferrer" className="contact-item">
+                <span className="contact-icon-wrapper"><i className="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                <span>
+                  <span className="contact-label">Email (Gmail)</span>
+                  <span className="contact-value">{profile.email}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={mailtoUrl(directSubject, directBody)} className="contact-item">
+                <span className="contact-icon-wrapper"><i className="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
+                <span>
+                  <span className="contact-label">Default mail app</span>
+                  <span className="contact-value">{profile.email}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={profile.phoneHref} className="contact-item">
+                <span className="contact-icon-wrapper"><i className="fa-solid fa-phone" aria-hidden="true"></i></span>
+                <span>
+                  <span className="contact-label">Phone</span>
+                  <span className="contact-value">{profile.phoneDisplay}</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href={profile.website} target="_blank" rel="noopener noreferrer" className="contact-item">
+                <span className="contact-icon-wrapper"><i className="fa-solid fa-globe" aria-hidden="true"></i></span>
+                <span>
+                  <span className="contact-label">Website</span>
+                  <span className="contact-value">{profile.websiteLabel}</span>
+                </span>
+              </a>
+            </li>
+          </ul>
 
           <div className="contact-social-links">
-            <span className="social-heading">Connect on Social & Code Profiles</span>
+            <p className="social-heading">Profiles</p>
             <div className="social-btns">
-              <a href="https://linkedin.com/in/srikar-dhanpal" target="_blank" rel="noopener noreferrer" className="social-badge">
-                <i className="fa-brands fa-linkedin"></i> LinkedIn
-              </a>
-              <a href="https://github.com/SrikarDhanpal" target="_blank" rel="noopener noreferrer" className="social-badge">
-                <i className="fa-brands fa-github"></i> GitHub
-              </a>
-              <a href="https://leetcode.com/Srikar_Dhanpal" target="_blank" rel="noopener noreferrer" className="social-badge">
-                <i className="fa-solid fa-code"></i> LeetCode
-              </a>
+              {socials.map((s) => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-badge">
+                  <i className={s.icon} aria-hidden="true"></i> {s.label}
+                </a>
+              ))}
             </div>
           </div>
         </article>
 
         <article className="contact-form-panel glass-card">
-          <h3>Send a Message</h3>
+          <h3>Send a message</h3>
 
           {formSubmitted ? (
-            <div className="form-success-msg">
-              <i className="fa-solid fa-circle-check"></i>
-              <h4>Gmail Compose Opened!</h4>
-              <p>
-                A new Gmail compose window has been opened pre-filled with your message to <strong>srikardhanpal0108@gmail.com</strong>.
+            <div className="form-success-msg" role="status">
+              <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <h4>Gmail draft opened</h4>
+              <p>A Gmail compose window was opened with your message to <strong>{profile.email}</strong>.</p>
+              <p className="form-success-note">
+                If you're asked to sign in, sign into Gmail and press <strong>Send</strong>. Pop-up blocked? Use a button below.
               </p>
-              <p style={{ fontSize: '1.3rem', color: '#94a3b8', margin: '1rem 0 2rem' }}>
-                If you are prompted to log in, simply sign into your Gmail account and press <strong>Send</strong> (or <code>Ctrl + Enter</code>).
-              </p>
-              
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '2rem' }}>
-                <a href={lastGmailUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ fontSize: '1.3rem', padding: '0.8rem 1.6rem' }}>
-                  <i className="fa-brands fa-google"></i> Re-open Gmail Compose
+              <div className="form-success-actions">
+                <a href={lastLinks.gmail} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                  <i className="fa-brands fa-google" aria-hidden="true"></i> Re-open Gmail
                 </a>
-                <a href={lastMailtoUrl} className="btn btn-secondary" style={{ fontSize: '1.3rem', padding: '0.8rem 1.6rem' }}>
-                  <i className="fa-solid fa-envelope"></i> Open Mail App
+                <a href={lastLinks.mailto} className="btn btn-secondary btn-sm">
+                  <i className="fa-solid fa-envelope" aria-hidden="true"></i> Open mail app
                 </a>
               </div>
-
-              <button 
-                className="btn btn-secondary" 
-                onClick={() => { setFormSubmitted(false); setFormDataState({ name: '', email: '', message: '' }); }}
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => { setFormSubmitted(false); setForm(EMPTY_FORM); }}
               >
-                Send Another Message
+                Send another message
               </button>
             </div>
           ) : (
-            <form
-              action="https://getform.io/f/akkymkka"
-              method="POST"
-              onSubmit={handleSubmit}
-              className="custom-contact-form"
-            >
+            <form action={contact.getformEndpoint} method="POST" onSubmit={handleSubmit} className="custom-contact-form">
               <div className="form-group">
-                <label htmlFor="name">Your Name</label>
-                <input 
-                  type="text" 
-                  name="name" 
-                  id="name" 
-                  value={formDataState.name}
-                  onChange={handleChange}
-                  required 
-                  placeholder="John Doe" 
-                  className="form-input" 
-                />
+                <label htmlFor="name">Your name</label>
+                <input type="text" name="name" id="name" autoComplete="name" value={form.name} onChange={handleChange} required placeholder="Jane Doe" className="form-input" />
               </div>
-
               <div className="form-group">
-                <label htmlFor="email">Email Address</label>
-                <input 
-                  type="email" 
-                  name="email" 
-                  id="email" 
-                  value={formDataState.email}
-                  onChange={handleChange}
-                  required 
-                  placeholder="john@example.com" 
-                  className="form-input" 
-                />
+                <label htmlFor="email">Email address</label>
+                <input type="email" name="email" id="email" autoComplete="email" value={form.email} onChange={handleChange} required placeholder="jane@example.com" className="form-input" />
               </div>
-
               <div className="form-group">
                 <label htmlFor="message">Message</label>
-                <textarea 
-                  name="message" 
-                  id="message" 
-                  value={formDataState.message}
-                  onChange={handleChange}
-                  required 
-                  rows="5" 
-                  placeholder="Hello Srikar, I'd like to talk about..." 
-                  className="form-input"
-                ></textarea>
+                <textarea name="message" id="message" value={form.message} onChange={handleChange} required rows="5" placeholder={`Hello ${profile.firstName}, I'd like to talk about...`} className="form-input"></textarea>
               </div>
-
               <button type="submit" className="btn btn-primary submit-btn" disabled={isSubmitting}>
-                {isSubmitting ? (
-                  <>
-                    <i className="fa-solid fa-spinner fa-spin"></i> Preparing Gmail...
-                  </>
-                ) : (
-                  <>
-                    <i className="fa-brands fa-google"></i> Send Message via Gmail
-                  </>
-                )}
+                {isSubmitting
+                  ? <><i className="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Preparing Gmail…</>
+                  : <><i className="fa-brands fa-google" aria-hidden="true"></i> Send via Gmail</>}
               </button>
             </form>
           )}
         </article>
       </div>
-
-      <footer className="portfolio-footer">
-        <p>&copy; {new Date().getFullYear()} Srikar Dhanpal. All rights reserved.</p>
-      </footer>
     </section>
   );
 }
