@@ -22,6 +22,7 @@
   p { margin: 0; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8pt; }
   .row .right { white-space: nowrap; font-size: 9.5pt; }
+  .row .right a { color: #111; text-decoration: none; }
   .entry { margin-top: 3.5pt; }
   .entry:first-of-type { margin-top: 0; }
   .sub { font-style: italic; font-size: 9.5pt; }
@@ -41,7 +42,7 @@
 
 <section>
   <h2>Summary</h2>
-  <p>Software engineer focused on data engineering and applied AI (B.Tech IT, CGPA 8.6). Builds <b>Apache Airflow</b> data pipelines — DAG design, scheduling, dynamic task mapping, pools and Docker Compose deployment — that keep RAG knowledge bases current, and agentic LLM applications with LangGraph and FastAPI. Brings enterprise software experience from a Cognizant internship across C#, ASP.NET Core, Angular and SQL Server. Open to data engineering, AI/ML and software engineering roles.</p>
+  <p>Software engineer focused on data engineering and applied AI (B.Tech IT, CGPA 8.6). Builds <b>Apache Airflow</b> data pipelines — DAG design, scheduling, dynamic task mapping, pools and Docker Compose deployment — that keep RAG knowledge bases current, and agentic LLM applications with LangGraph, FastAPI and tool calling. Brings enterprise software experience from a Cognizant internship across C#, ASP.NET Core, Angular and SQL Server. Open to data engineering, AI/ML and software engineering roles.</p>
 </section>
 
 <section>
@@ -67,12 +68,6 @@
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><p><b>Engineering Knowledge Assistant</b> — Python, LangGraph, FastAPI</p><p class="right"><span class="todo">GitHub: TODO_LINK</span></p></div>
-    <ul>
-      <li>Built an agentic, self-corrective RAG assistant as a LangGraph workflow that checks and corrects its own retrieval before answering, served through FastAPI. <span class="todo">TODO: add one specific (how self-correction works or how it was evaluated).</span></li>
-    </ul>
-  </div>
-  <div class="entry">
     <div class="row"><p><b>AI Workflow Automation Platform</b> — FastAPI, React, TypeScript, Celery, Redis, LangGraph</p><p class="right"><span class="todo">GitHub: TODO_LINK</span></p></div>
     <ul>
       <li>Developed a drag-and-drop workflow builder with a React/TypeScript front end and a FastAPI back end.</li>
@@ -80,10 +75,10 @@
     </ul>
   </div>
   <div class="entry">
-    <div class="row"><p><b>Incident Root-Cause Analysis Agent</b> — <span class="todo">TODO: tech stack</span></p><p class="right"><span class="todo">GitHub: TODO_LINK</span></p></div>
+    <div class="row"><p><b>DeepSeek Engineering Agent</b> — Python, FastAPI, DeepSeek API, SQLite</p><p class="right"><a href="https://github.com/SrikarDhanpal/Copilot_AI/tree/main/deepseek-engineer-agent">github.com/SrikarDhanpal/Copilot_AI</a></p></div>
     <ul>
-      <li>Engineered an AI agent that investigates incidents to identify their root cause.</li>
-      <li>Designed an injected-fault evaluation harness that injects known faults so diagnoses can be checked against ground truth.</li>
+      <li>Built a local-first AI coding agent that investigates codebases from natural-language tasks using DeepSeek tool calling in a bounded agent loop with read-only repository tools: file listing, code search, file reading, Git status checks and optional pytest runs.</li>
+      <li>Added SQLite keyword-based task memory, FastAPI endpoints with Pydantic request validation, and evidence-based response scoring.</li>
     </ul>
   </div>
   <div class="entry">
