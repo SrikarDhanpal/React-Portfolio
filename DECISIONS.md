@@ -64,3 +64,14 @@ Decisions made while updating the portfolio and resume without being able to ask
 - I did not touch CI/CD, deployment settings or `main`.
 - I did not upgrade majors such as `react-scripts` → Vite, `web-vitals` 2 → 5 or `user-event` 13 → 14. `npm audit` reports issues that mostly sit in `react-scripts`' build-time dependency tree, and `npm audit fix --force` would break the build. React, react-dom and Testing Library were updated within their current major versions.
 - I did not delete unused assets (see SUMMARY.md).
+
+## Update: neumorphic redesign and project changes (your request)
+
+- **Removed** the Engineering Knowledge Assistant and the Incident Root-Cause Analysis Agent from the site *and* the resume, to match how HashedIn was handled. The resume now lists 4 projects; the DeepSeek Engineering Agent took one of the freed slots because it now has a public repo.
+- **MediCore** moved to "More projects" without its screenshot. "More projects" now opens by default, since only 5 main projects remain.
+- **DeepSeek repo**: no repo is named "deepseek". `Copilot_AI` contains the `deepseek-engineer-agent` folder, and its README matches the project, so the link points at that folder. I also linked the ReAct agent to `Basic_AI_Agent`, whose README describes it.
+- **Dead links**: `Script-to-Screen` and `Leave-Management-System` aren't public repos on your account, so they're now placeholders.
+- **Stickers**: each project has a Font Awesome icon in a tilted neumorphic badge, chosen to match the project (wind for Airflow, terminal for the code agent, headset for triage, hospital for MediCore, and so on).
+- **Neumorphism**: a mid-dark base (`#1d2129`) instead of near-black, because neumorphic shadows need a light side to show. Raised surfaces are for things you click or read; pressed (inset) surfaces are for chips, inputs and the pipeline. I added a faint edge highlight and kept text at AA contrast, because pure neumorphism is often too low-contrast.
+- **Animations** are pure CSS plus one small IntersectionObserver hook (`src/components/useReveal.js`). Content stays visible without JavaScript, and every animation turns off under `prefers-reduced-motion`.
+
