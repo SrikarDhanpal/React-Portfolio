@@ -76,7 +76,7 @@ export const about = {
   paragraphs: [
     'I am a software engineer who enjoys the plumbing behind AI products: getting the right data into the right place, on schedule, and making LLM applications reliable enough to trust.',
     'Most recently I have focused on data engineering with Apache Airflow — designing DAGs, scheduling, dynamic task mapping, pools and Docker Compose deployments. My RAG Knowledge Base Ingestion Pipeline pulls an arXiv corpus on a schedule, chunks and embeds it, and upserts it into Qdrant, with a separate evaluation DAG that checks retrieval quality.',
-    'Before that I built agentic RAG systems with LangGraph, AI workflow automations in n8n, and enterprise web features with C#, ASP.NET Core and Angular during my internship at Cognizant. I hold a B.Tech in Information Technology (CGPA 8.6/10).',
+    'Before that I built agentic tools with LangGraph and DeepSeek tool calling, AI automations in n8n, and enterprise web features with C#, ASP.NET Core and Angular during my internship at Cognizant. I hold a B.Tech in Information Technology (CGPA 8.6/10).',
   ],
   focus: [
     { icon: 'fa-solid fa-wind', title: 'Data orchestration', text: 'Airflow DAGs, scheduling, dynamic task mapping, pools' },
@@ -96,6 +96,7 @@ export const projects = [
   {
     id: 'rag-ingestion-pipeline',
     featured: true,
+    sticker: { icon: 'fa-solid fa-wind', label: 'Airflow' },
     title: 'RAG Knowledge Base Ingestion Pipeline',
     category: 'Data Engineering · Apache Airflow',
     summary:
@@ -120,21 +121,8 @@ export const projects = [
     github: 'TODO_LINK',
   },
   {
-    id: 'engineering-knowledge-assistant',
-    title: 'Engineering Knowledge Assistant',
-    category: 'Agentic AI · RAG',
-    summary:
-      'An agentic, self-corrective RAG assistant that answers engineering questions over a knowledge base, built as a LangGraph graph behind a FastAPI service.',
-    bullets: [
-      'Built an agentic RAG workflow in LangGraph that checks and corrects its own retrieval before answering.',
-      'Exposed the assistant through a FastAPI service.',
-      // TODO: add 1–2 specifics (e.g. how self-correction works, data sources, evaluation)
-    ],
-    tech: ['Python', 'LangGraph', 'FastAPI', 'RAG'],
-    github: 'TODO_LINK',
-  },
-  {
     id: 'ai-workflow-automation-platform',
+    sticker: { icon: 'fa-solid fa-diagram-project', label: 'Drag & drop' },
     title: 'AI Workflow Automation Platform',
     category: 'Full-Stack · Agentic AI',
     summary:
@@ -148,21 +136,8 @@ export const projects = [
     github: 'TODO_LINK',
   },
   {
-    id: 'incident-rca-agent',
-    title: 'Incident Root-Cause Analysis Agent',
-    category: 'Agentic AI · Evaluation',
-    summary:
-      'An AI agent that investigates incidents to find their root cause, measured with an evaluation harness that injects known faults.',
-    bullets: [
-      'Built an agent that analyses incidents to identify likely root causes.',
-      'Created an injected-fault evaluation harness: known faults are injected so the agent’s diagnosis can be checked against ground truth.',
-      // TODO: add tech stack and any results you are comfortable sharing
-    ],
-    tech: ['AI Agents', 'Fault Injection', 'Evaluation Harness'], // TODO: add the actual tech stack (language, LLM, frameworks)
-    github: 'TODO_LINK',
-  },
-  {
     id: 'deepseek-engineering-agent',
+    sticker: { icon: 'fa-solid fa-terminal', label: 'Code agent' },
     title: 'DeepSeek Engineering Agent',
     category: 'Agentic AI · Developer Tools',
     summary:
@@ -172,10 +147,11 @@ export const projects = [
       'Added SQLite keyword-based task memory, FastAPI endpoints with Pydantic validation, and evidence-based response scoring.',
     ],
     tech: ['Python', 'FastAPI', 'DeepSeek API', 'Tool Calling', 'SQLite', 'Pydantic'],
-    github: 'TODO_LINK',
+    github: 'https://github.com/SrikarDhanpal/Copilot_AI/tree/main/deepseek-engineer-agent',
   },
   {
     id: 'support-triage',
+    sticker: { icon: 'fa-solid fa-headset', label: 'Triage' },
     title: 'Real-Time AI Support Triage & Escalation',
     category: 'AI Workflow Automation · n8n',
     summary:
@@ -192,6 +168,7 @@ export const projects = [
   },
   {
     id: 'lead-qualification',
+    sticker: { icon: 'fa-solid fa-bullseye', label: 'Lead scoring' },
     title: 'AI Lead Qualification & Routing Engine',
     category: 'AI Workflow Automation · n8n',
     summary:
@@ -205,62 +182,62 @@ export const projects = [
     tech: ['n8n', 'Gemini', 'Google Sheets', 'REST APIs', 'Webhooks'],
     github: 'TODO_LINK',
   },
-  {
-    id: 'medicore',
-    title: 'MediCore — Hospital Management System',
-    category: 'Full-Stack · .NET & Angular',
-    summary: 'A full-stack healthcare management application with JWT-secured REST APIs.',
-    image: './assets/medicore.webp',
-    bullets: [
-      'Built a full-stack healthcare management application with ASP.NET Core and Angular.',
-      'Designed secure REST APIs with JWT authentication.',
-      'Implemented CRUD operations using Entity Framework Core and SQL Server.',
-    ],
-    tech: ['ASP.NET Core', 'Angular', 'SQL Server', 'EF Core', 'JWT Auth'],
-    github: 'https://github.com/SrikarDhanpal/Medicore',
-  },
 ];
 
 // Smaller projects kept from the previous site / resumes, shown in a compact list.
 export const moreProjects = [
   {
+    title: 'MediCore — Hospital Management System',
+    sticker: { icon: 'fa-solid fa-hospital', label: 'Healthcare' },
+    tech: ['ASP.NET Core', 'Angular', 'SQL Server', 'EF Core', 'JWT Auth'],
+    text: 'Full-stack healthcare management app with JWT-secured ASP.NET Core REST APIs, an Angular front end and Entity Framework Core CRUD on SQL Server.',
+    github: 'https://github.com/SrikarDhanpal/MediCore',
+  },
+  {
     title: 'Invoice Processing with Human-in-the-Loop Approval',
+    sticker: { icon: 'fa-solid fa-file-invoice-dollar', label: 'Invoices' },
     tech: ['n8n', 'LLMs'],
     text: 'n8n workflow that processes invoices with LLMs and pauses for manager approval before continuing.',
     github: 'TODO_LINK',
   },
   {
     title: 'PV Case Co-Pilot — Pharmacovigilance AI',
+    sticker: { icon: 'fa-solid fa-capsules', label: 'Pharma' },
     tech: ['Python', 'FastAPI', 'Claude API', 'React', 'PostgreSQL'],
     text: 'HU Spark Innovation Challenge: designed an AI co-pilot for ICSR case processing — LLM-based extraction, planned MedDRA coding suggestions, narrative generation and a 15-day deadline tracker.',
     github: 'TODO_LINK',
   },
   {
     title: 'Skytrax Aviation Reviews Data Pipeline',
+    sticker: { icon: 'fa-solid fa-plane-departure', label: 'Aviation' },
     tech: ['Databricks', 'Apache Spark', 'Delta Lake', 'SQL'],
     text: 'Medallion-architecture pipeline across seven notebooks over ~62K airline reviews: ingestion, profiling, validation, aggregation, Delta time travel.',
     github: 'TODO_LINK',
   },
   {
     title: 'Script to Screen — Article to Video Generator',
+    sticker: { icon: 'fa-solid fa-clapperboard', label: 'Video' },
     tech: ['Python', 'LangChain', 'OpenAI API', 'Streamlit'],
     text: 'Turns articles into summarized, narrated videos using prompt-engineered LangChain pipelines.',
-    github: 'https://github.com/SrikarDhanpal/Script-to-Screen',
+    github: 'TODO_LINK', // was github.com/SrikarDhanpal/Script-to-Screen (not a public repo)
   },
   {
     title: 'Autonomous ReAct-Based AI Agent',
-    tech: ['Python', 'Groq API', 'ReAct'],
+    sticker: { icon: 'fa-solid fa-robot', label: 'ReAct' },
+    tech: ['Python', 'Groq API', 'Llama 3.1', 'ReAct'],
     text: 'Agent with custom file-system and shell tools that decomposes goals in a reasoning loop and refines its approach from feedback.',
-    github: 'TODO_LINK',
+    github: 'https://github.com/SrikarDhanpal/Basic_AI_Agent',
   },
   {
     title: 'Leave Management System',
+    sticker: { icon: 'fa-solid fa-calendar-check', label: 'HR' },
     tech: ['ASP.NET Core', 'Angular', 'SQL Server'],
     text: 'Employee leave approval system with an Angular frontend on ASP.NET Core Web APIs.',
-    github: 'https://github.com/SrikarDhanpal/Leave-Management-System',
+    github: 'TODO_LINK', // was github.com/SrikarDhanpal/Leave-Management-System (not a public repo)
   },
   {
     title: 'Wanderlust — Hotel Booking Platform',
+    sticker: { icon: 'fa-solid fa-hotel', label: 'Travel' },
     tech: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
     text: 'Hotel listing and booking platform with RESTful Node/Express APIs and a responsive React UI.',
     github: 'https://github.com/SrikarDhanpal/Wanderlust',

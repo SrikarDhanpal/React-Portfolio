@@ -14,10 +14,9 @@ test('renders the hero, featured Airflow project and resume download', () => {
   downloads.forEach((a) => expect(a).toHaveAttribute('href', profile.resumePdf));
 });
 
-test('shows 7–8 main projects with exactly one featured', () => {
-  expect(projects.length).toBeGreaterThanOrEqual(7);
-  expect(projects.length).toBeLessThanOrEqual(8);
+test('has exactly one featured project and every project has a sticker', () => {
   expect(projects.filter((p) => p.featured)).toHaveLength(1);
+  projects.forEach((p) => expect(p.sticker).toBeDefined());
 });
 
 test('placeholder repo links are not rendered as links', () => {
