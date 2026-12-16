@@ -12,7 +12,7 @@ function About() {
         </div>
         <ul className="focus-grid" aria-label="Focus areas">
           {about.focus.map((f) => (
-            <li key={f.title} className="focus-card glass-card">
+            <li key={f.title} className="focus-card neu-card">
               <i className={f.icon} aria-hidden="true"></i>
               <h3>{f.title}</h3>
               <p>{f.text}</p>

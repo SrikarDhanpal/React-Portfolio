@@ -9,8 +9,11 @@ import Resume from './Resume';
 import Education from './Education';
 import Contact from './Contact';
 import Footer from './Footer';
+import useReveal from './useReveal';
 
 function PortfolioPage() {
+  useReveal();
+
   return (
     <div className="portfolio-app-root">
       <a className="skip-link" href="#main">Skip to content</a>

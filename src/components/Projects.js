@@ -14,6 +14,16 @@ function RepoLink({ href, className = 'github-code-link', label = 'Source code' 
   );
 }
 
+function Sticker({ sticker, className = '' }) {
+  if (!sticker) return null;
+  return (
+    <span className={`sticker ${className}`} aria-hidden="true">
+      <i className={sticker.icon}></i>
+      <span>{sticker.label}</span>
+    </span>
+  );
+}
+
 function TechList({ items, label = 'Tech stack' }) {
   return (
     <ul className="project-tech-stack" aria-label={label}>
@@ -24,7 +34,8 @@ function TechList({ items, label = 'Tech stack' }) {
 
 function FeaturedProject({ project }) {
   return (
-    <article className="featured-project glass-card" aria-labelledby={`${project.id}-title`}>
+    <article className="featured-project neu-card" aria-labelledby={`${project.id}-title`}>
+      <Sticker sticker={project.sticker} className="sticker-lg" />
       <div className="featured-head">
         <p className="featured-badge"><i className="fa-solid fa-star" aria-hidden="true"></i> Featured project</p>
         <p className="project-category">{project.category}</p>
@@ -83,7 +94,8 @@ function ProjectCard({ project }) {
   const detailsId = `${project.id}-details`;
 
   return (
-    <article className={`project-card glass-card ${open ? 'project-expanded' : ''}`} aria-labelledby={`${project.id}-title`}>
+    <article className={`project-card neu-card ${open ? 'project-expanded' : ''}`} aria-labelledby={`${project.id}-title`}>
+      <Sticker sticker={project.sticker} />
       {project.image ? (
         <div className="project-img-container">
           <img src={project.image} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" width="900" height="900" />
@@ -143,7 +155,7 @@ function Projects() {
         {rest.map((p) => <ProjectCard key={p.id} project={p} />)}
       </div>
 
-      <details className="more-projects glass-card">
+      <details className="more-projects neu-card" open>
         <summary>
           <span>More projects</span>
           <span className="more-count">{moreProjects.length}</span>
@@ -152,7 +164,8 @@ function Projects() {
         <ul className="more-list">
           {moreProjects.map((p) => (
             <li key={p.title} className="more-item">
-              <div>
+              <span className="more-icon" aria-hidden="true"><i className={p.sticker ? p.sticker.icon : 'fa-solid fa-code'}></i></span>
+              <div className="more-body">
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
                 <p className="more-tech">{p.tech.join(' · ')}</p>

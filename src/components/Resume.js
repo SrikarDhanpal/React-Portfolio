@@ -6,7 +6,7 @@ function Resume() {
   return (
     <section className="section-padding resume-section" id="resume" aria-labelledby="resume-title">
       <SectionHeader id="resume-title" eyebrow="One page" title="Resume" />
-      <article className="resume-card glass-card">
+      <article className="resume-card neu-card">
         <div className="resume-card-icon" aria-hidden="true"><i className="fa-solid fa-file-lines"></i></div>
         <div className="resume-card-text">
           <h3>{profile.name} — Resume</h3>

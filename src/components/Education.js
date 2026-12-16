@@ -8,7 +8,7 @@ function Education() {
       <SectionHeader id="education-title" eyebrow="Academic foundation" title="Education & Recognition" />
 
       <div className="education-grid">
-        <article className="education-card glass-card">
+        <article className="education-card neu-card">
           <p className="card-badge"><i className="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education</p>
           <h3 className="institution-name">{education.institution}, {education.location}</h3>
           <p className="degree-title">{education.degree}</p>
@@ -19,7 +19,7 @@ function Education() {
           <p className="edu-desc">{education.description}</p>
         </article>
 
-        <article className="certifications-card glass-card">
+        <article className="certifications-card neu-card">
           <p className="card-badge"><i className="fa-solid fa-certificate" aria-hidden="true"></i> Certifications</p>
           <ul className="certs-grid">
             {certifications.map((cert) => (
@@ -32,7 +32,7 @@ function Education() {
         </article>
       </div>
 
-      <article className="achievements-card glass-card">
+      <article className="achievements-card neu-card">
         <p className="card-badge badge-gold"><i className="fa-solid fa-trophy" aria-hidden="true"></i> Achievements</p>
         <ul className="achievements-grid">
           {achievements.map((item) => (

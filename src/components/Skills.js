@@ -8,7 +8,7 @@ function Skills() {
       <SectionHeader id="skills-title" eyebrow="Data · AI · Engineering" title="Skills & Tooling" />
       <div className="skills-grid">
         {skillCategories.map((cat, i) => (
-          <article key={cat.category} className={`skills-category-card glass-card ${i === 0 ? 'is-highlight' : ''}`}>
+          <article key={cat.category} className={`skills-category-card neu-card ${i === 0 ? 'is-highlight' : ''}`}>
             <div className="cat-header">
               <span className="cat-icon"><i className={cat.icon} aria-hidden="true"></i></span>
               <h3>{cat.category}</h3>

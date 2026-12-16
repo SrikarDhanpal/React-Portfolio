@@ -36,6 +36,7 @@ function Hero() {
 
   return (
     <section className="home" id="home" aria-labelledby="hero-title">
+      <div className="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
       <div className="hero-container">
         <div className="home-content">
           <p className="badge-status">
@@ -82,6 +83,7 @@ function Hero() {
         <div className="home-img-wrapper">
           <div className="img-backdrop" aria-hidden="true"></div>
           <div className="home-img">
+            <span className="home-img-ring" aria-hidden="true"></span>
             <picture>
               <source srcSet={profile.photo.webp} type="image/webp" />
               <img src={profile.photo.jpg} alt={profile.photo.alt} width="720" height="720" fetchPriority="high" />

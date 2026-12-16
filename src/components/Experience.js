@@ -10,7 +10,7 @@ function Experience() {
         {experience.map((exp) => (
           <li key={exp.company} className="timeline-item">
             <span className="timeline-dot" aria-hidden="true"></span>
-            <article className="experience-card glass-card">
+            <article className="experience-card neu-card">
               <header className="exp-card-header">
                 <div>
                   <h3 className="company-name">{exp.company}</h3>

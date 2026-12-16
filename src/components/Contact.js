@@ -52,7 +52,7 @@ function Contact() {
       <SectionHeader id="contact-title" eyebrow="Let's connect" title="Get In Touch" />
 
       <div className="contact-wrapper">
-        <article className="contact-info-panel glass-card">
+        <article className="contact-info-panel neu-card">
           <h3>Reach out directly</h3>
           <p className="contact-lead-text">{contact.lead}</p>
 
@@ -107,7 +107,7 @@ function Contact() {
           </div>
         </article>
 
-        <article className="contact-form-panel glass-card">
+        <article className="contact-form-panel neu-card">
           <h3>Send a message</h3>
 
           {formSubmitted ? (
