@@ -12,8 +12,7 @@ function Resume() {
           <h3>{profile.name} — Resume</h3>
           <p>
             A one-page, ATS-friendly summary of my data engineering, AI and full-stack work:
-            the Airflow RAG ingestion pipeline and selected projects, experience at HashedIn by Deloitte
-            and Cognizant, skills and education.
+            the Airflow RAG ingestion pipeline and selected projects, my internship at Cognizant, skills and education.
           </p>
         </div>
         <div className="resume-card-actions">

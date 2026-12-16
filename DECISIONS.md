@@ -27,8 +27,8 @@ Decisions made while updating the portfolio and resume without being able to ask
   - *PV Case Co-Pilot*: the old resume describes it as designed or planned rather than built, so it is weaker than the shipped projects.
   - *Skytrax (Databricks)*: Airflow now carries the data-engineering story. Databricks, Spark and Delta Lake stay in Skills.
   - *ReAct agent, Script to Screen, Wanderlust, Leave Management*: older projects, superseded by the newer agent and full-stack work.
-- **No invented facts**: I used numbers only where your old resume had them (CGPA 8.6, 250+ LeetCode, about 62K reviews, 15-day tracker). Anything I don't know is marked `TODO` and highlighted yellow in the HTML/PDF: HashedIn role, dates, location and bullets, the RCA agent's tech stack, a specific for the Knowledge Assistant, and all GitHub links.
-- **Experience**: your old resume and site only contain Cognizant. You asked to keep HashedIn by Deloitte, so I added it as the most recent role with TODO placeholders for everything except the company name. I listed it first on the assumption that it came after the Jan–Jun 2026 internship. Swap the order if that's wrong.
+- **No invented facts**: I used numbers only where your old resume had them (CGPA 8.6, 250+ LeetCode, about 62K reviews, 15-day tracker). Anything I don't know is marked `TODO` and highlighted yellow in the HTML/PDF: the RCA agent's tech stack, a specific for the Knowledge Assistant, and all GitHub links.
+- **Experience**: Cognizant only, as in your old resume. A HashedIn by Deloitte entry was added in an earlier version because the original request listed it; you confirmed you never worked there, so it has been removed everywhere.
 - **Bullets for the new projects** use only what you told me (stack plus a one-line description), phrased with action verbs. For example, "self-corrective" is described only as "checks and corrects its own retrieval". I did not claim specific techniques such as document grading or query rewriting.
 - **Skills**: I added a *Data Engineering* line first (Airflow with DAG design, scheduling, dynamic task mapping and pools, plus Docker Compose, ETL, Databricks, Spark, Delta Lake and pandas). The *AI & LLMs* line now includes RAG, fastembed/bge-small, Qdrant and LangGraph. I trimmed a few low-signal items (Swagger, Vite, Tailwind, Redux, "Microservices-ready design") to keep one page; they are still on the website.
 - **Certifications and achievements** are merged into one line to save space.
@@ -40,9 +40,9 @@ Decisions made while updating the portfolio and resume without being able to ask
 - **Featured project layout**: a problem statement, a 5-step architecture diagram (scheduled pull → store raw → chunk → embed → upsert) with the evaluation DAG shown as a separate dashed box, "What I built" bullets, the tech stack and a GitHub button.
 - **Placeholder links**: any link starting with `TODO` renders as "Repo link coming soon" instead of a dead link. The existing real GitHub links (Medicore, Script-to-Screen, Leave-Management-System, Wanderlust) are kept as they were.
 - **Resume section**: the old site re-typed the whole resume as HTML, which had already drifted from the PDF (it listed different projects and skills). I replaced it with a card that has *Download resume* and *View PDF* buttons pointing at the new PDF, so there is one source of truth.
-- **Phone number**: the old site showed `+91 9103633793` while your resume shows `91-9110363793`. I used the resume's number everywhere. Please verify which is correct.
+- **Phone number**: the old site showed `+91 9103633793`; you confirmed the correct number is `9110363793`, which is now used everywhere.
 - **Removed duplicate text**: the Achievements list contained "Solved 250+ coding problems on LeetCode" twice. I kept one.
-- **Hero stat cards** now show "Apache Airflow" and "HashedIn by Deloitte" instead of "n8n + LLMs" and "Cognizant", to reflect your latest focus.
+- **Hero stat cards** now show "Apache Airflow" and "Cognizant" instead of "n8n + LLMs" and "Cognizant", to reflect your latest focus.
 
 ## Design
 

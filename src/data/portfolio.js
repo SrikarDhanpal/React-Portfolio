@@ -27,8 +27,6 @@ export const profile = {
   headline: 'AI & Data Engineer',
   location: 'Hyderabad, India',
   email: 'srikardhanpal0108@gmail.com',
-  // NOTE: the old site used +91 9103633793 while the resume uses 91-9110363793.
-  // The resume number is used everywhere now. Verify which is correct.
   phoneDisplay: '+91 91103 63793',
   phoneHref: 'tel:+919110363793',
   website: 'https://srikardhanpal.dev',
@@ -49,10 +47,10 @@ export const profile = {
     'full-stack apps with .NET, Angular & React',
   ],
   summary:
-    'Software engineer working across data engineering, applied AI and full-stack development. I build Apache Airflow pipelines that keep RAG knowledge bases fresh, agentic LLM applications with LangGraph and FastAPI, and n8n automations that connect LLMs, APIs and databases. Backed by enterprise experience at HashedIn by Deloitte and Cognizant and a strong .NET, Angular and React foundation.',
+    'Software engineer working across data engineering, applied AI and full-stack development. I build Apache Airflow pipelines that keep RAG knowledge bases fresh, agentic LLM applications with LangGraph and FastAPI, and n8n automations that connect LLMs, APIs and databases. Backed by enterprise experience at Cognizant and a strong .NET, Angular and React foundation.',
   highlights: [
     { icon: 'fa-solid fa-wind', title: 'Apache Airflow', text: 'Data orchestration' },
-    { icon: 'fa-solid fa-briefcase', title: 'HashedIn by Deloitte', text: 'Experience' },
+    { icon: 'fa-solid fa-briefcase', title: 'Cognizant', text: 'Enterprise software intern' },
   ],
 };
 
@@ -327,16 +325,6 @@ export const skillCategories = [
 // Experience (most recent first)
 // ---------------------------------------------------------------------------
 export const experience = [
-  {
-    company: 'HashedIn by Deloitte',
-    role: 'TODO: role title',
-    duration: 'TODO: start – end dates',
-    location: 'TODO: location',
-    highlights: [
-      'TODO: add 2–3 bullets describing your work at HashedIn by Deloitte (team, stack, what you built).',
-    ],
-    tech: [], // TODO: add technologies
-  },
   {
     company: 'Cognizant Technology Solutions',
     role: 'Intern — .NET Full Stack (Angular)',

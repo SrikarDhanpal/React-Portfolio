@@ -33,11 +33,11 @@ These give the widest mix of data, agentic AI, automation and full-stack, newest
 - New `resume/resume.html` (editable source) and `resume/Srikar_Dhanpal_Resume.pdf`: one A4 page, ATS-friendly single column, real selectable text.
 - `resume/build-pdf.js` regenerates the PDF and copies it to `public/assets/Srikar_Dhanpal_Resume.pdf`.
 - `resume/old-resume.pdf` is an unchanged copy of the resume you uploaded.
-- New summary led by Airflow and data engineering, and a new *Data Engineering* skills line (Airflow with DAG design, scheduling, dynamic task mapping and pools, plus Docker Compose and more). RAG, Qdrant, fastembed and LangGraph were added to AI skills. HashedIn by Deloitte was added as an experience entry. The Cognizant entry, education, certifications and the LeetCode achievement are kept word-for-word.
+- New summary led by Airflow and data engineering, and a new *Data Engineering* skills line (Airflow with DAG design, scheduling, dynamic task mapping and pools, plus Docker Compose and more). RAG, Qdrant, fastembed and LangGraph were added to AI skills. The Cognizant entry, education, certifications and the LeetCode achievement are kept word-for-word.
 
 **Website**
 - All content is now in **`src/data/portfolio.js`**. Edit that one file; search it for `TODO`.
-- New About section. Skills are regrouped into 6 categories with *Data Engineering & Orchestration* first. Experience is a timeline with HashedIn and Cognizant. The Resume section is a card with **Download resume** and **View PDF**, both pointing at the new PDF; the hero also has a Download button.
+- New About section. Skills are regrouped into 6 categories with *Data Engineering & Orchestration* first. Experience is a timeline (Cognizant). The Resume section is a card with **Download resume** and **View PDF**, both pointing at the new PDF; the hero also has a Download button.
 - Refreshed design that keeps your dark and coral identity: sticky nav with active-section highlight, featured-project pipeline diagram, timeline, chip skills, footer and an "SD" favicon.
 - Accessibility: visible keyboard focus (previously removed globally), skip link, ARIA on toggles, Escape closes the menu, reduced-motion support, screen-reader-friendly typewriter.
 - Performance: hero photo 4.3 MB → 19 KB WebP (with a 40 KB JPEG fallback); MediCore image 1 MB → 35 KB WebP, lazy-loaded; Font Awesome self-hosted (no render-blocking CDN); proper Poppins weights.
@@ -56,8 +56,8 @@ These give the widest mix of data, agentic AI, automation and full-stack, newest
 - The site's "Summary" nav link (the summary is now in the hero and About section).
 
 **Kept but flagged. Please review:**
-- ⚠️ **Phone number mismatch**: the old site said `+91 9103633793`, but your resume says `91-9110363793`. I used the resume number everywhere (`profile.phoneDisplay` / `phoneHref`). Verify which is right.
-- ⚠️ **HashedIn by Deloitte**: neither the old resume nor the old site had any details, so the entry is all TODOs except the company name. I placed it *above* Cognizant on the assumption that it's more recent.
+- **Phone number**: fixed. The old site showed `+91 9103633793`; the confirmed number `9110363793` is now used everywhere.
+- **HashedIn by Deloitte**: removed from the site, resume and PDF. It was added only because the original request named it; you confirmed you never worked there.
 - **"Autonomous ReAct-Based AI Agent" (Groq)**: this appeared on the old site's resume section and in `Srikar_Dhanpal_Resume_final_ai.docx`, but not in your latest PDF or your list. I kept it in "More projects" without a link.
 - **Unused assets kept** in `public/assets/`: `srikar.jpg` (4.3 MB original; it's no longer loaded but is still copied into the build), `mypic.jpg`, `MediCoreImage.png`, `project1/2/3.png`, `mail.png`, `icons8-linkedin.svg`, `link_white.svg`, `Srikar_Dhanpal_Resume_Updated.pdf` (old PDF, kept so existing links keep working) and `Srikar_Dhanpal_Resume_final_ai.docx`. Also `src/logo.svg` (the CRA default, unused). Delete them if you don't need them; `srikar.jpg` alone would save 4.3 MB of deploy size.
 - **Existing GitHub links not verified**: Medicore, Script-to-Screen, Leave-Management-System and Wanderlust are kept exactly as they were. I couldn't check them from this environment.
@@ -69,19 +69,15 @@ These give the widest mix of data, agentic AI, automation and full-stack, newest
 ## 4. TODOs for you to fill in
 
 In **`src/data/portfolio.js`** (search `TODO`):
-- [ ] HashedIn by Deloitte: `role`, `duration`, `location`, 2–3 `highlights` bullets, `tech` list
 - [ ] Engineering Knowledge Assistant: 1–2 specifics (how self-correction works, data sources, evaluation)
 - [ ] Incident RCA Agent: real tech stack (currently generic tags) and any results you can share
 - [ ] `TODO_LINK` GitHub links for: RAG Ingestion Pipeline, Engineering Knowledge Assistant, AI Workflow Automation Platform, Incident RCA Agent, DeepSeek Engineering Agent, Support Triage, Lead Qualification, Invoice HITL, PV Co-Pilot, Skytrax, ReAct agent
-- [ ] Confirm the phone number (`phoneDisplay` and `phoneHref`)
 - [ ] Optional: the Airflow pipeline's schedule frequency and where raw documents are stored, if you'd like them shown in the flow diagram
 
 In **`resume/resume.html`** (highlighted yellow in the PDF; then run `node resume/build-pdf.js`):
-- [ ] HashedIn by Deloitte: role title, start–end dates, location, 2–3 bullets
 - [ ] Engineering Knowledge Assistant: one concrete specific
 - [ ] Incident RCA Agent: tech stack
 - [ ] GitHub `TODO_LINK`s for projects 1–4 (or delete the "GitHub:" labels)
-- [ ] Check that it is still one page after adding the HashedIn bullets (about 3 lines of space remain)
 
 > ⚠️ The PDF currently linked from the site contains these yellow TODO markers. Fill them in and regenerate before merging to `main`, because merging deploys to production.
 
