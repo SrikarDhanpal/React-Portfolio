@@ -3,9 +3,14 @@ import { isPlaceholder, moreProjects, projects } from '../data/portfolio';
 import SectionHeader from './SectionHeader';
 
 function RepoLink({ href, className = 'github-code-link', label = 'Source code' }) {
-  if (isPlaceholder(href)) {
-    return <span className="repo-pending" title="Repository link not added yet">Repo link coming soon</span>;
+  if (href === 'PRIVATE') {
+    return (
+      <span className="repo-private">
+        <i className="fa-solid fa-lock" aria-hidden="true"></i> Private repository
+      </span>
+    );
   }
+  if (isPlaceholder(href)) return null;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       <i className="fa-brands fa-github" aria-hidden="true"></i> {label}

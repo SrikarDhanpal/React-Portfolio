@@ -7,8 +7,9 @@
  *
  *  Placeholders:
  *    TODO_LINK  -> a URL that still needs to be filled in. Any link whose value
- *                  starts with "TODO" is NOT rendered as a clickable link; the
- *                  site shows a "Repo link coming soon" label instead.
+ *                  starts with "TODO" is NOT rendered at all.
+ *    PRIVATE    -> the repo exists but is private; the site shows a
+ *                  "Private repository" label with no link.
  *    TODO: ...  -> text that still needs your input (dates, role titles, etc.).
  *  Search this file for "TODO" to find everything that needs your attention.
  * ============================================================================
@@ -121,7 +122,7 @@ export const projects = [
       'Ran the whole stack with Docker Compose and covered the pipeline and API with pytest unit tests.',
     ],
     tech: ['Python', 'Apache Kafka', 'Redpanda', 'Stream Processing', 'PostgreSQL 16', 'dbt', 'Apache Airflow', 'FastAPI', 'WebSockets', 'React', 'Vite', 'Leaflet', 'OpenSky API', 'Docker Compose', 'pytest'],
-    github: 'TODO_LINK', // repo SrikarDhanpal/india-transport-delays is private; add the link once it is public
+    github: 'https://github.com/SrikarDhanpal/india-transport-delays', // private repo for now; linked at Srikar's request
   },
   {
     id: 'rag-ingestion-pipeline',
