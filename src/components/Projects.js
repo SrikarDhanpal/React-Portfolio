@@ -3,9 +3,14 @@ import { isPlaceholder, moreProjects, projects } from '../data/portfolio';
 import SectionHeader from './SectionHeader';
 
 function RepoLink({ href, className = 'github-code-link', label = 'Source code' }) {
-  if (isPlaceholder(href)) {
-    return <span className="repo-pending" title="Repository link not added yet">Repo link coming soon</span>;
+  if (href === 'PRIVATE') {
+    return (
+      <span className="repo-private">
+        <i className="fa-solid fa-lock" aria-hidden="true"></i> Private repository
+      </span>
+    );
   }
+  if (isPlaceholder(href)) return null;
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       <i className="fa-brands fa-github" aria-hidden="true"></i> {label}
@@ -51,7 +56,7 @@ function FeaturedProject({ project }) {
 
         <div className="featured-block featured-arch">
           <h4>Architecture &amp; flow</h4>
-          <ol className="pipeline" aria-label="Ingestion DAG steps">
+          <ol className="pipeline" aria-label={`${project.title} steps`}>
             {project.flow.map((step, i) => (
               <li key={step.label} className="pipeline-step">
                 <span className="pipeline-icon"><i className={step.icon} aria-hidden="true"></i></span>
@@ -82,7 +87,7 @@ function FeaturedProject({ project }) {
 
         <div className="featured-footer">
           <TechList items={project.tech} />
-          <RepoLink href={project.github} className="btn btn-secondary btn-sm" label="View on GitHub" />
+          <RepoLink href={project.github} className="btn btn-secondary btn-sm" label="Source code" />
         </div>
       </div>
     </article>
@@ -146,7 +151,7 @@ function Projects() {
         id="projects-title"
         eyebrow="Data · Agents · Automation"
         title="Selected Projects"
-        intro="Pipelines, agentic AI and full-stack work — starting with the data pipeline that keeps a RAG knowledge base fresh."
+        intro="Pipelines, agentic AI and full-stack work — starting with a real-time streaming pipeline for Indian transport delays and the Airflow pipeline that keeps a RAG knowledge base fresh."
       />
 
       {featured.map((p) => <FeaturedProject key={p.id} project={p} />)}
@@ -170,7 +175,7 @@ function Projects() {
                 <p>{p.text}</p>
                 <p className="more-tech">{p.tech.join(' · ')}</p>
               </div>
-              <RepoLink href={p.github} label="Code" />
+              <RepoLink href={p.github} label="Source code" />
             </li>
           ))}
         </ul>

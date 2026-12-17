@@ -42,7 +42,7 @@
 
 <section>
   <h2>Summary</h2>
-  <p>Software engineer focused on data engineering and applied AI (B.Tech IT, CGPA 8.6). Builds <b>Apache Airflow</b> data pipelines — DAG design, scheduling, dynamic task mapping, pools and Docker Compose deployment — that keep RAG knowledge bases current, and agentic LLM applications with LangGraph, FastAPI and tool calling. Brings enterprise software experience from a Cognizant internship across C#, ASP.NET Core, Angular and SQL Server. Open to data engineering, AI/ML and software engineering roles.</p>
+  <p>Software engineer focused on data engineering and applied AI (B.Tech IT, CGPA 8.6). Builds real-time <b>Kafka</b> streaming pipelines with dbt and FastAPI, and <b>Apache Airflow</b> data pipelines — DAG design, scheduling, dynamic task mapping, pools and Docker Compose deployment — that keep RAG knowledge bases current, and agentic LLM applications with LangGraph, FastAPI and tool calling. Brings enterprise software experience from a Cognizant internship across C#, ASP.NET Core, Angular and SQL Server. Open to data engineering, AI/ML and software engineering roles.</p>
 </section>
 
 <section>
@@ -60,10 +60,18 @@
 <section>
   <h2>Projects</h2>
   <div class="entry">
+    <div class="row"><p><b>India Transport Delays (Real-Time Streaming Pipeline)</b> — Python, Kafka (Redpanda), PostgreSQL, dbt, Airflow, FastAPI, React</p></div>
+    <ul>
+      <li>Streamed live Indian flight, train and bus updates (OpenSky API for flights; trains and buses simulated) through Kafka to a stream processor that normalises, enriches and alerts into PostgreSQL with idempotent, at-least-once writes.</li>
+      <li>Modelled delay history in tested dbt marts, orchestrated by Airflow DAGs for dbt builds, data quality checks and backfills.</li>
+      <li>Served FastAPI REST, a WebSocket live feed and a Q&amp;A endpoint to a React live-map dashboard; Docker Compose, pytest.</li>
+    </ul>
+  </div>
+  <div class="entry">
     <div class="row"><p><b>RAG Knowledge Base Ingestion Pipeline</b> — Apache Airflow, Python, fastembed, Qdrant, Docker Compose</p><p class="right"><span class="todo">GitHub: TODO_LINK</span></p></div>
     <ul>
       <li>Orchestrated an Airflow DAG that pulls the arXiv cs.CL corpus on a schedule, stores raw documents, chunks and embeds them, and upserts vectors into a Qdrant database to keep a RAG system’s knowledge base up to date.</li>
-      <li>Parallelised embedding (fastembed, bge-small) with dynamic task mapping and capped concurrent embedding work with an Airflow pool.</li>
+      <li>Parallelised embedding (fastembed, bge-small) with dynamic task mapping, capped by an Airflow pool.</li>
       <li>Built a separate evaluation DAG to check retrieval quality; deployed Airflow and its services with Docker Compose.</li>
     </ul>
   </div>
@@ -78,7 +86,7 @@
     <div class="row"><p><b>DeepSeek Engineering Agent</b> — Python, FastAPI, DeepSeek API, SQLite</p><p class="right"><a href="https://github.com/SrikarDhanpal/Copilot_AI/tree/main/deepseek-engineer-agent">github.com/SrikarDhanpal/Copilot_AI</a></p></div>
     <ul>
       <li>Built a local-first AI coding agent that investigates codebases from natural-language tasks using DeepSeek tool calling in a bounded agent loop with read-only repository tools: file listing, code search, file reading, Git status checks and optional pytest runs.</li>
-      <li>Added SQLite keyword-based task memory, FastAPI endpoints with Pydantic request validation, and evidence-based response scoring.</li>
+      <li>Added SQLite task memory, FastAPI endpoints with Pydantic validation, and evidence-based response scoring.</li>
     </ul>
   </div>
   <div class="entry">
@@ -92,11 +100,11 @@
 
 <section class="skills">
   <h2>Technical Skills</h2>
-  <p><b>Data Engineering:</b> Apache Airflow (DAG design, scheduling, dynamic task mapping, pools), Docker Compose, ETL pipelines, Databricks, Apache Spark, Delta Lake, pandas, data profiling &amp; validation</p>
+  <p><b>Data Engineering:</b> Apache Kafka (Redpanda), stream processing, dbt, Apache Airflow (DAG design, scheduling, dynamic task mapping, pools), Docker Compose, ETL pipelines, Databricks, Apache Spark, Delta Lake, pandas, data profiling &amp; validation</p>
   <p><b>AI &amp; LLMs:</b> RAG, embeddings (fastembed, bge-small), Qdrant, LangGraph, LangChain, agentic workflows, Claude / OpenAI / DeepSeek / Gemini APIs, tool calling, structured outputs, n8n</p>
   <p><b>Languages:</b> Python, C#, Java, JavaScript (ES6+), TypeScript, SQL</p>
-  <p><b>Frameworks:</b> FastAPI, ASP.NET Core, ASP.NET MVC / Web API, Entity Framework Core, Node.js, Express.js, Celery, React, Angular</p>
-  <p><b>Databases &amp; Tools:</b> PostgreSQL (Supabase), SQL Server, MySQL, MongoDB, SQLite, Redis, Docker, Git, Azure DevOps, Postman</p>
+  <p><b>Frameworks:</b> FastAPI, WebSockets, ASP.NET Core, ASP.NET MVC / Web API, Entity Framework Core, Node.js, Express.js, Celery, React, Vite, Angular</p>
+  <p><b>Databases &amp; Tools:</b> PostgreSQL (Supabase), SQL Server, MySQL, MongoDB, SQLite, Redis, Docker, pytest, Git, Azure DevOps, Postman</p>
   <p><b>Concepts:</b> Data Structures &amp; Algorithms, OOP, DBMS, Operating Systems, Computer Networks, REST APIs</p>
 </section>
 

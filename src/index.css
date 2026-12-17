@@ -45,7 +45,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 
-html { font-size: 62.5%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { font-size: 62.5%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 
 body {
   min-height: 100vh;
@@ -55,6 +55,9 @@ body {
   color: var(--text-body);
   background: var(--bg);
   overflow-x: hidden;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -358,7 +361,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 1.6rem); }
   background: var(--bg); box-shadow: var(--raised-sm); color: var(--primary-accent); font-size: 1.6rem;
 }
 .pipeline-step:hover .pipeline-icon { color: #14161b; background: var(--primary-gradient); }
-.pipeline-text { display: flex; flex-direction: column; line-height: 1.4; }
+.pipeline-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
 .pipeline-text strong { font-size: 1.5rem; }
 .pipeline-text > span { font-size: 1.35rem; color: var(--text-muted); }
 .pipeline-index {
@@ -403,7 +406,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 1.6rem); }
 
 .project-footer {
   margin-top: auto; padding-top: 1.8rem; border-top: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
 }
 .project-details-toggle {
   display: inline-flex; align-items: center; gap: 0.8rem; min-height: 4.2rem; padding: 0.6rem 1.6rem;
@@ -419,6 +422,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 1.6rem); }
 }
 .github-code-link:hover { color: var(--primary-accent); box-shadow: var(--raised-sm); }
 .repo-pending { font-size: 1.25rem; color: var(--text-muted); font-style: italic; }
+.repo-private { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.8rem 1.4rem; border-radius: 999px; font-size: 1.35rem; font-weight: 500; color: var(--text-muted); box-shadow: var(--pressed-sm); }
 
 .more-projects { margin-top: 4.8rem; overflow: hidden; }
 .more-projects summary {
@@ -446,7 +450,7 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 1.6rem); }
 .more-item h3 { font-size: 1.6rem; margin-bottom: 0.4rem; }
 .more-item p { font-size: 1.4rem; }
 .more-item .more-tech { margin-top: 0.6rem; font-size: 1.25rem; color: var(--text-muted); }
-.more-item > a, .more-item > .repo-pending { flex: 0 0 auto; white-space: nowrap; align-self: center; }
+.more-item > a, .more-item > .repo-pending, .more-item > .repo-private { flex: 0 0 auto; white-space: nowrap; align-self: center; }
 
 /* ==========================================================================
    Skills
@@ -630,15 +634,38 @@ textarea.form-input { resize: vertical; min-height: 13rem; }
   .contact-info-panel, .contact-form-panel, .skills-category-card, .project-content { padding: 2.4rem; }
   .more-list { padding: 0.4rem 1.6rem 2rem; }
   .more-item { flex-wrap: wrap; }
-  .more-item > a, .more-item > .repo-pending { margin-left: 6.2rem; align-self: flex-start; }
+  .more-item > a, .more-item > .repo-pending, .more-item > .repo-private { margin-left: 6.2rem; align-self: flex-start; }
   .timeline { padding-left: 3.2rem; }
   .timeline::before { left: 0.6rem; }
   .timeline-dot { left: -3.3rem; }
-  .featured-footer { flex-direction: column; align-items: flex-start; }
+  .featured-footer { flex-direction: column; align-items: stretch; }
+  .featured-footer .btn { justify-content: center; }
+  .featured-project { padding: 2.6rem 2rem; }
+  .featured-summary { font-size: 1.6rem; }
+  .featured-body { gap: 2.8rem; margin-top: 2.8rem; }
+  .pipeline-step, .pipeline-eval { gap: 1.1rem; padding: 1.1rem 1.2rem; }
+  .pipeline-step:not(:last-child)::after { left: calc(1.2rem + 1.9rem - 1px); }
+  .pipeline-icon { width: 3.8rem; height: 3.8rem; font-size: 1.45rem; }
+  .mini-flow { padding: 2.4rem 2.4rem 0; }
+  .more-projects summary { padding: 2rem; }
+  .project-details-toggle, .github-code-link { min-height: 4.4rem; }
   .sticker { right: 1.4rem; }
   .sticker-lg { right: 1.6rem; }
   .logo-words { display: none; }
   .portfolio-footer { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 400px) {
+  html { font-size: 57.5%; }
+  .section-padding { padding-left: 5vw; padding-right: 5vw; }
+  .featured-project { padding: 2.4rem 1.6rem; }
+  .project-content { padding: 2.2rem 1.8rem; }
+  .more-list { padding: 0.4rem 1.2rem 1.6rem; }
+  .more-item { padding: 1.6rem 1.4rem; gap: 1.2rem; }
+  .more-item > a, .more-item > .repo-pending, .more-item > .repo-private { margin-left: 0; }
+  .project-tag { font-size: 1.2rem; padding: 0.4rem 1rem; }
+  .sticker-lg { padding: 0.7rem 1.4rem 0.7rem 0.8rem; font-size: 1.25rem; }
+  .sticker-lg i { width: 3.2rem; height: 3.2rem; font-size: 1.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
