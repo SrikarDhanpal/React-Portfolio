@@ -82,7 +82,7 @@ function FeaturedProject({ project }) {
 
         <div className="featured-footer">
           <TechList items={project.tech} />
-          <RepoLink href={project.github} className="btn btn-secondary btn-sm" label="View on GitHub" />
+          <RepoLink href={project.github} className="btn btn-secondary btn-sm" label="Source code" />
         </div>
       </div>
     </article>
@@ -170,7 +170,7 @@ function Projects() {
                 <p>{p.text}</p>
                 <p className="more-tech">{p.tech.join(' · ')}</p>
               </div>
-              <RepoLink href={p.github} label="Code" />
+              <RepoLink href={p.github} label="Source code" />
             </li>
           ))}
         </ul>
