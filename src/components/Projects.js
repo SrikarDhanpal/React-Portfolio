@@ -51,7 +51,7 @@ function FeaturedProject({ project }) {
 
         <div className="featured-block featured-arch">
           <h4>Architecture &amp; flow</h4>
-          <ol className="pipeline" aria-label="Ingestion DAG steps">
+          <ol className="pipeline" aria-label={`${project.title} steps`}>
             {project.flow.map((step, i) => (
               <li key={step.label} className="pipeline-step">
                 <span className="pipeline-icon"><i className={step.icon} aria-hidden="true"></i></span>
@@ -146,7 +146,7 @@ function Projects() {
         id="projects-title"
         eyebrow="Data · Agents · Automation"
         title="Selected Projects"
-        intro="Pipelines, agentic AI and full-stack work — starting with the data pipeline that keeps a RAG knowledge base fresh."
+        intro="Pipelines, agentic AI and full-stack work — starting with a real-time streaming pipeline for Indian transport delays and the Airflow pipeline that keeps a RAG knowledge base fresh."
       />
 
       {featured.map((p) => <FeaturedProject key={p.id} project={p} />)}

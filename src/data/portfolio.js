@@ -40,6 +40,7 @@ export const profile = {
   },
   availability: 'Open to AI, data & software engineering roles',
   roles: [
+    'real-time streaming pipelines with Kafka & dbt',
     'data pipelines with Apache Airflow',
     'RAG systems that stay up to date',
     'agentic AI with LangGraph',
@@ -47,7 +48,7 @@ export const profile = {
     'full-stack apps with .NET, Angular & React',
   ],
   summary:
-    'Software engineer working across data engineering, applied AI and full-stack development. I build Apache Airflow pipelines that keep RAG knowledge bases fresh, agentic LLM applications with LangGraph and FastAPI, and n8n automations that connect LLMs, APIs and databases. Backed by enterprise experience at Cognizant and a strong .NET, Angular and React foundation.',
+    'Software engineer working across data engineering, applied AI and full-stack development. I build real-time streaming pipelines with Kafka, dbt and FastAPI, Apache Airflow pipelines that keep RAG knowledge bases fresh, agentic LLM applications with LangGraph and FastAPI, and n8n automations that connect LLMs, APIs and databases. Backed by enterprise experience at Cognizant and a strong .NET, Angular and React foundation.',
   highlights: [
     { icon: 'fa-solid fa-wind', title: 'Apache Airflow', text: 'Data orchestration' },
     { icon: 'fa-solid fa-briefcase', title: 'Cognizant', text: 'Enterprise software intern' },
@@ -75,7 +76,8 @@ export const navLinks = [
 export const about = {
   paragraphs: [
     'I am a software engineer who enjoys the plumbing behind AI products: getting the right data into the right place, on schedule, and making LLM applications reliable enough to trust.',
-    'Most recently I have focused on data engineering with Apache Airflow — designing DAGs, scheduling, dynamic task mapping, pools and Docker Compose deployments. My RAG Knowledge Base Ingestion Pipeline pulls an arXiv corpus on a schedule, chunks and embeds it, and upserts it into Qdrant, with a separate evaluation DAG that checks retrieval quality.',
+    'My latest project is a real-time streaming pipeline for Indian flight, train and bus delays: Kafka producers and a stream processor feed PostgreSQL, dbt and Airflow turn the history into analytics, and FastAPI and React serve a live map and dashboard.',
+    'I have also focused on data engineering with Apache Airflow — designing DAGs, scheduling, dynamic task mapping, pools and Docker Compose deployments. My RAG Knowledge Base Ingestion Pipeline pulls an arXiv corpus on a schedule, chunks and embeds it, and upserts it into Qdrant, with a separate evaluation DAG that checks retrieval quality.',
     'Before that I built agentic tools with LangGraph and DeepSeek tool calling, AI automations in n8n, and enterprise web features with C#, ASP.NET Core and Angular during my internship at Cognizant. I hold a B.Tech in Information Technology (CGPA 8.6/10).',
   ],
   focus: [
@@ -93,6 +95,34 @@ export const about = {
 //   github          -> use 'TODO_LINK' until the repo is public
 // ---------------------------------------------------------------------------
 export const projects = [
+  {
+    id: 'india-transport-delays',
+    featured: true,
+    sticker: { icon: 'fa-solid fa-train', label: 'Streaming' },
+    title: 'India Transport Delays — Real-Time Streaming Pipeline',
+    category: 'Data Engineering · Streaming · Full-Stack',
+    summary:
+      'A streaming data pipeline that tracks delays on Indian flights, trains and Delhi buses as they happen, models the history with dbt and Airflow, and serves it through a FastAPI backend and a live React dashboard you can ask questions in plain English.',
+    problem:
+      'Delay information for Indian trains, flights and buses is scattered and mostly shows only the current trip. There is no single place to watch delays live and also see patterns over time, such as which routes are chronically late or how fog and weekends change things.',
+    flow: [
+      { label: 'Produce', detail: 'Python producers poll flight, train and bus feeds every 15 s (OpenSky API or simulator)', icon: 'fa-solid fa-satellite-dish' },
+      { label: 'Stream', detail: 'Kafka (Redpanda) raw topics per mode', icon: 'fa-solid fa-water' },
+      { label: 'Process', detail: 'Normalise, enrich, raise alerts; at-least-once with idempotent writes', icon: 'fa-solid fa-gears' },
+      { label: 'Store & model', detail: 'PostgreSQL 16 + dbt marts, orchestrated by Airflow', icon: 'fa-solid fa-database' },
+      { label: 'Serve', detail: 'FastAPI REST + WebSocket → React (Vite) live map & dashboard', icon: 'fa-solid fa-display' },
+    ],
+    evalFlow: { label: 'Airflow DAGs', detail: 'dbt build every 15 min, data quality checks every 10 min, on-demand history backfill', icon: 'fa-solid fa-wind' },
+    bullets: [
+      'Built Python Kafka producers that publish live flight, train and bus updates to per-mode Redpanda topics; flights can come from the OpenSky Network API, while trains and Delhi buses come from a realistic simulator for now because no free live API exists.',
+      'Wrote a stream processor that normalises three raw formats into one delay-event schema, enriches it with reference data and raises alerts, saving to PostgreSQL in one transaction before committing Kafka offsets (at-least-once with idempotent writes and a dead-letter topic).',
+      'Modelled the history with dbt (staging and marts for route reliability, delay by hour and weekday) with schema and custom tests, orchestrated by Apache Airflow DAGs for dbt builds, data quality checks and backfills.',
+      'Served the data through FastAPI REST endpoints, a WebSocket live feed and an /ask endpoint that answers plain-English questions from retrieved facts (optionally phrased by an LLM), shown in a React (Vite) dashboard with a Leaflet live map and a delay heatmap.',
+      'Ran the whole stack with Docker Compose and covered the pipeline and API with pytest unit tests.',
+    ],
+    tech: ['Python', 'Apache Kafka', 'Redpanda', 'Stream Processing', 'PostgreSQL 16', 'dbt', 'Apache Airflow', 'FastAPI', 'WebSockets', 'React', 'Vite', 'Leaflet', 'OpenSky API', 'Docker Compose', 'pytest'],
+    github: 'TODO_LINK', // repo SrikarDhanpal/india-transport-delays is private; add the link once it is public
+  },
   {
     id: 'rag-ingestion-pipeline',
     featured: true,
@@ -118,21 +148,6 @@ export const projects = [
       'Deployed Airflow and its services with Docker Compose.',
     ],
     tech: ['Apache Airflow', 'Python', 'Dynamic Task Mapping', 'Pools', 'fastembed', 'bge-small', 'Qdrant', 'Docker Compose', 'arXiv cs.CL'],
-    github: 'TODO_LINK',
-  },
-  {
-    id: 'ai-workflow-automation-platform',
-    sticker: { icon: 'fa-solid fa-diagram-project', label: 'Drag & drop' },
-    title: 'AI Workflow Automation Platform',
-    category: 'Full-Stack · Agentic AI',
-    summary:
-      'A drag-and-drop workflow builder: compose AI and automation steps visually in a React/TypeScript canvas and run them on a FastAPI backend with Celery workers.',
-    bullets: [
-      'Built a drag-and-drop workflow builder in React and TypeScript.',
-      'Implemented the FastAPI backend with Celery and Redis for asynchronous workflow execution.',
-      'Used LangGraph to orchestrate AI steps inside workflows.',
-    ],
-    tech: ['FastAPI', 'React', 'TypeScript', 'Celery', 'Redis', 'LangGraph'],
     github: 'TODO_LINK',
   },
   {
@@ -222,13 +237,6 @@ export const moreProjects = [
     github: 'TODO_LINK', // was github.com/SrikarDhanpal/Script-to-Screen (not a public repo)
   },
   {
-    title: 'Autonomous ReAct-Based AI Agent',
-    sticker: { icon: 'fa-solid fa-robot', label: 'ReAct' },
-    tech: ['Python', 'Groq API', 'Llama 3.1', 'ReAct'],
-    text: 'Agent with custom file-system and shell tools that decomposes goals in a reasoning loop and refines its approach from feedback.',
-    github: 'https://github.com/SrikarDhanpal/Basic_AI_Agent',
-  },
-  {
     title: 'Leave Management System',
     sticker: { icon: 'fa-solid fa-calendar-check', label: 'HR' },
     tech: ['ASP.NET Core', 'Angular', 'SQL Server'],
@@ -252,8 +260,8 @@ export const skillCategories = [
     category: 'Data Engineering & Orchestration',
     icon: 'fa-solid fa-wind',
     skills: [
-      'Apache Airflow', 'DAG Design', 'Scheduling', 'Dynamic Task Mapping', 'Pools',
-      'Docker Compose', 'ETL / ELT Pipelines', 'Databricks', 'Apache Spark', 'Delta Lake',
+      'Apache Kafka', 'Redpanda', 'Stream Processing', 'dbt', 'Apache Airflow', 'DAG Design',
+      'Scheduling', 'Dynamic Task Mapping', 'Pools', 'Data Quality Checks', 'Docker Compose', 'ETL / ELT Pipelines', 'Databricks', 'Apache Spark', 'Delta Lake',
       'pandas', 'Data Profiling & Validation', 'SQL Analytics',
     ],
   },
@@ -278,9 +286,9 @@ export const skillCategories = [
     category: 'Software Engineering',
     icon: 'fa-solid fa-code',
     skills: [
-      'Python', 'C#', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'FastAPI', 'ASP.NET Core',
+      'Python', 'C#', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'FastAPI', 'WebSockets', 'ASP.NET Core',
       'ASP.NET MVC / Web API', 'Entity Framework Core', 'LINQ', 'JWT Auth', 'Node.js', 'Express.js',
-      'React', 'Redux Toolkit', 'Angular', 'HTML / CSS', 'Tailwind CSS', 'Bootstrap',
+      'React', 'Leaflet', 'Redux Toolkit', 'Angular', 'HTML / CSS', 'Tailwind CSS', 'Bootstrap',
     ],
   },
   {
@@ -288,7 +296,7 @@ export const skillCategories = [
     icon: 'fa-solid fa-database',
     skills: [
       'PostgreSQL / Supabase', 'SQL Server', 'MySQL', 'MongoDB', 'SQLite', 'Qdrant', 'Docker',
-      'Git & GitHub', 'Azure DevOps', 'Postman', 'Swagger', 'npm', 'Vite',
+      'Git & GitHub', 'Azure DevOps', 'Postman', 'Swagger', 'pytest', 'npm', 'Vite',
     ],
   },
   {
